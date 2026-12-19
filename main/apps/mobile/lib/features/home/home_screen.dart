@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
@@ -2592,6 +2593,10 @@ class _LocationPromptCard extends StatelessWidget {
 }
 
 class _MasaPeriodNoticeCard extends StatelessWidget {
+  /// How many days of [_discoverPeriodBoundaryAsync]'s walk run
+  /// synchronously between real-frame yields - see that method's doc.
+  static const _walkBatchSize = 8;
+
   const _MasaPeriodNoticeCard({
     required this.days,
     required this.location,
@@ -2782,6 +2787,34 @@ class _MasaPeriodNoticeCard extends StatelessWidget {
     required CalendarLocation location,
     required bool Function(PanchangaDay day) predicate,
   }) async {
+    // This is called from build() (via _expandPeriod), fire-and-forget. An
+    // `async` function body runs synchronously up to its first `await` -
+    // so if the boundary is already at seedFirst/seedLast (predicate false
+    // on the very first check in both loops below, no `await` ever
+    // reached), onBoundaryReady()'s setState() would fire synchronously
+    // *during* this same build, which Flutter forbids ("setState() or
+    // markNeedsBuild() called during build"). Confirmed as a real crash
+    // via integration_test/swipe_perf_test.dart while flinging through
+    // several months in a row. Force a yield first so the rest of this
+    // function - onBoundaryReady() included - always lands after the
+    // current frame's build phase has finished.
+    //
+    // The loops below yield to a real rendered frame (SchedulerBinding.
+    // endOfFrame) every _walkBatchSize days, not a zero-duration Timer
+    // and not every single day. A zero-duration Timer only yields at the
+    // Dart event-loop level: with no frame actually pending, many of them
+    // can drain back-to-back inside a single engine frame, so their
+    // per-day calculateDay() costs (~10-25ms each on a real device/
+    // simulator, confirmed via integration_test/swipe_perf_test.dart's
+    // FrameTiming capture) piled up into single frames over 300ms long
+    // during a multi-month fling - genuinely janky, not just measurement
+    // noise. But yielding to a real frame on *every* day is too slow in
+    // aggregate for a long walk (Chaturmasya spans ~120 days): that many
+    // real frame-pumps blew past pumpAndSettle's budget in the same test.
+    // Batching keeps each yielded chunk's synchronous cost bounded
+    // (_walkBatchSize days * ~10-25ms) while cutting the total number of
+    // real frames a long walk needs by the same factor.
+    await SchedulerBinding.instance.endOfFrame;
     var first = seedFirst;
     var last = seedLast;
     for (var i = 0; i < 370; i += 1) {
@@ -2789,17 +2822,18 @@ class _MasaPeriodNoticeCard extends StatelessWidget {
       final previous = calculateDay(previousDate, location);
       if (!predicate(previous)) break;
       first = previous;
-      // Yields via the event loop's timer queue between days, same as
-      // _HomeScreenState._prefetchMonthAsync, so this long walk never
-      // blocks a single frame either.
-      await Future<void>.delayed(Duration.zero);
+      if ((i + 1) % _walkBatchSize == 0) {
+        await SchedulerBinding.instance.endOfFrame;
+      }
     }
     for (var i = 0; i < 370; i += 1) {
       final nextDate = addCalendarDays(last.date, 1);
       final next = calculateDay(nextDate, location);
       if (!predicate(next)) break;
       last = next;
-      await Future<void>.delayed(Duration.zero);
+      if ((i + 1) % _walkBatchSize == 0) {
+        await SchedulerBinding.instance.endOfFrame;
+      }
     }
     boundaryCache[cacheKey] = [first, last];
     boundaryLoading.remove(cacheKey);
