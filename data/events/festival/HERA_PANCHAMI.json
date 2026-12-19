@@ -1,0 +1,39 @@
+{
+  "id": "HERA_PANCHAMI",
+  "runtime_id": "editorial_hera_panchami",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Hera Panchami",
+  "rules": {
+    "gaudiya_masa": "Vamana",
+    "paksha": "Gaura",
+    "tithi": "Panchami",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "editorial",
+  "sources": [
+    {
+      "type": "description",
+      "url": "https://en.wikipedia.org/wiki/List_of_festivals_observed_at_Jagannatha_Temple,_Puri",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Hera Panchami",
+      "short_description": "The fifth day after Ratha Yatra, when Lakshmi Devi goes to the Gundicha temple in search of Lord Jagannath.",
+      "full_description": "Hera Panchami falls on the fifth day of the bright fortnight of the month of Ashadha (Vamana masa), during the nine-day sojourn of Lord Jagannath, Baladeva and Subhadra at the Gundicha temple following Ratha Yatra. \"Hera\" means \"to see\" or \"to search\", and this day commemorates Goddess Lakshmi's journey from the main Jagannath temple to the Gundicha temple in search of her Lord, who left her behind when He departed for Gundicha with a promise to return.\n\nAccording to tradition, Lakshmi Devi, unable to find Jagannath upon reaching the Gundicha temple, is said to have expressed her distress and, in some tellings, playfully ordered a part of the main chariot (Nandighosha) to be damaged as a token of her displeasure before being pacified and returning to the main temple. Devotees see in this pastime the intense longing of Lakshmi for reunion with the Lord, mirroring the deep separation (viraha) felt by devotees for Krishna. The day is observed with special worship of Lakshmi Devi at Jagannath temples and related festivities marking this unique chapter of the Ratha Yatra cycle."
+    },
+    {
+      "lang": "ru",
+      "name": "Хера Панчами",
+      "short_description": "Пятый день после Ратха-ятры, когда богиня Лакшми отправляется в храм Гундича на поиски Господа Джаганнатхи.",
+      "full_description": "Хера Панчами отмечается на пятый день светлой половины месяца Ашадха (Вамана маса), во время девятидневного пребывания Господа Джаганнатхи, Баладевы и Субхадры в храме Гундича после Ратха-ятры. Слово «хера» означает «видеть» или «искать», и этот день посвящён путешествию богини Лакшми из главного храма Джаганнатхи к храму Гундича в поисках своего Господа, который покинул её, отправившись в Гундичу с обещанием вернуться.\n\nСогласно преданию, не найдя Джаганнатху по прибытии в храм Гундича, богиня Лакшми выразила своё огорчение, а в некоторых версиях истории в шутливом гневе повредила часть главной колесницы (Нандигхоши) в знак своего недовольства, прежде чем была умиротворена и вернулась в главный храм. Преданные видят в этой лиле сильную тоску Лакшми по воссоединению с Господом, отражающую глубокое чувство разлуки (вираха), которое преданные испытывают по Кришне. В этот день в храмах Джаганнатхи проводится особое поклонение богине Лакшми и празднества, отмечающие эту уникальную главу цикла Ратха-ятры."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar, not copied from a single external source."
+}

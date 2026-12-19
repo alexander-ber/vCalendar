@@ -1,0 +1,39 @@
+{
+  "id": "TULASI_VIVAHA",
+  "runtime_id": "editorial_tulasi_vivaha",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Tulasi Vivaha",
+  "rules": {
+    "gaudiya_masa": "Damodara",
+    "paksha": "Gaura",
+    "tithi": "Dvadashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "editorial",
+  "sources": [
+    {
+      "type": "description",
+      "url": "https://en.wikipedia.org/wiki/Tulasi_Vivaha",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Tulasi Vivaha",
+      "short_description": "The ceremonial marriage of Srimati Tulasi Devi to Lord Krishna (in the form of a Shaligram-shila or Damodara murti), observed on Dvadashi following Prabodhini (Utthana) Ekadashi in the month of Kartik (Damodara masa).",
+      "full_description": "Tulasi Vivaha commemorates the ceremonial wedding of Srimati Tulasi Devi, the beloved plant-form of a great devotee, to Lord Krishna, who is worshipped on this occasion in the form of a Shaligram-shila or a Damodara murti. The ceremony is performed on the Dvadashi tithi of the bright fortnight of Kartik (Damodara masa), immediately following Prabodhini (Utthana) Ekadashi, and formally concludes the auspicious month of Damodara/Kartik vrata.\n\nDevotees decorate a Tulasi plant and a Shaligram-shila or Krishna deity as bride and groom, and perform a full ceremonial marriage - complete with a canopy, auspicious songs, offerings of sugarcane and seasonal fruits, and recitation of marriage mantras - just as in a traditional wedding. The pastime reflects the deep devotion of Tulasi Devi, who is considered eternally dear to Krishna and whose leaves are an essential offering in all worship of Krishna and His deity forms. Performing or witnessing Tulasi Vivaha is considered highly auspicious, said to bestow the same merit as giving a daughter in marriage, and it also traditionally marks the beginning of the auspicious wedding season."
+    },
+    {
+      "lang": "ru",
+      "name": "Туласи Виваха",
+      "short_description": "Церемониальное бракосочетание Шримати Туласи Деви с Господом Кришной (в образе шалаграма-шилы или мурти Дамодары), отмечаемое в Двадаши, следующее за Прабодхини (Уттхана) экадаши в месяце Картик (Дамодара маса).",
+      "full_description": "Туласи Виваха - это церемониальная свадьба Шримати Туласи Деви, растения, являющегося формой великой преданной, с Господом Кришной, которому в этот день поклоняются в образе шалаграма-шилы или мурти Дамодары. Церемония проводится в Двадаши титхи светлой половины месяца Картик (Дамодара маса), сразу после Прабодхини (Уттхана) экадаши, и формально завершает благоприятный месяц обета Дамодара/Картик.\n\nПреданные украшают растение Туласи и шалаграма-шилу или мурти Кришны как невесту и жениха и проводят полноценную свадебную церемонию - с балдахином, благоприятными песнопениями, подношениями сахарного тростника и сезонных фруктов, чтением свадебных мантр - точно так же, как на традиционной свадьбе. Эта лила отражает глубокую преданность Туласи Деви, которая считается вечно дорогой Кришне, а её листья - неотъемлемое подношение во всяком поклонении Кришне и Его мурти. Проведение или созерцание Туласи Вивахи считается в высшей степени благоприятным - говорится, что оно приносит такую же заслугу, как выдача замуж собственной дочери, - и традиционно знаменует начало благоприятного свадебного сезона."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar, not copied from a single external source."
+}

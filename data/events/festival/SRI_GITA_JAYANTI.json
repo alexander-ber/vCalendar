@@ -1,0 +1,39 @@
+{
+  "id": "SRI_GITA_JAYANTI",
+  "runtime_id": "scsmath_541_sri_gita_jayanti",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Sri Gita Jayanti",
+  "rules": {
+    "gaudiya_masa": "Keshava",
+    "paksha": "Gaura",
+    "tithi": "Ekadashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "editorial",
+  "sources": [
+    {
+      "type": "description",
+      "url": "https://en.wikipedia.org/wiki/Bhagavad_Gita",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Sri Gita Jayanti",
+      "short_description": "The appearance day of Srimad Bhagavad-gita, spoken by Lord Krishna to Arjuna on the battlefield of Kurukshetra - observed on the same day as Mokshada Ekadashi.",
+      "full_description": "Sri Gita Jayanti commemorates the day Lord Sri Krishna spoke the Bhagavad-gita to Arjuna on the battlefield of Kurukshetra, just before the start of the great war described in the Mahabharata. Seeing Arjuna overwhelmed by grief and confusion at the prospect of fighting his own kinsmen, Krishna, acting as his charioteer and friend, delivered this timeless teaching on duty, the nature of the soul, the different paths of yoga, and surrender in devotion (bhakti) to the Supreme Lord.\n\nThis day falls on Mokshada Ekadashi, the Ekadashi of the waxing moon in the month of Margashirsha (Keshava masa), and is observed by Vaishnavas as an especially auspicious occasion for reading, hearing, and glorifying the Bhagavad-gita - the essence of all Vedic knowledge. Devotees often mark the day with recitation of the Gita, discussion of its teachings, and remembrance of Lord Krishna's compassion in personally revealing this knowledge for the benefit of all living beings."
+    },
+    {
+      "lang": "ru",
+      "name": "Шри Гита Джаянти",
+      "short_description": "День явления «Бхагавад-гиты», которую Господь Кришна поведал Арджуне на поле битвы Курукшетра - отмечается в один день с Мокшада-экадаши.",
+      "full_description": "Шри Гита Джаянти - день, когда Господь Шри Кришна поведал «Бхагавад-гиту» Арджуне на поле битвы Курукшетра, перед началом великой войны, описанной в «Махабхарате». Видя, что Арджуна охвачен скорбью и смятением перед необходимостью сражаться со своими родственниками, Кришна, выступавший его колесничим и другом, дал ему это вечное наставление о долге, природе души, разных путях йоги и предании (бхакти) Верховному Господу.\n\nЭтот день совпадает с Мокшада-экадаши - экадаши растущей луны месяца Маргаширша (Кешава маса) - и отмечается вайшнавами как особенно благоприятный повод для чтения, слушания и прославления «Бхагавад-гиты» - сути всего ведического знания. Преданные в этот день нередко читают и обсуждают «Гиту», вспоминая милость Господа Кришны, лично явившего это знание на благо всех живых существ."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar, not copied from a single external source."
+}
