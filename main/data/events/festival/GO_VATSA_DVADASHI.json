@@ -1,0 +1,39 @@
+{
+  "id": "GO_VATSA_DVADASHI",
+  "runtime_id": "editorial_go_vatsa_dvadashi",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Go-Vatsa Dvadashi",
+  "rules": {
+    "gaudiya_masa": "Damodara",
+    "paksha": "Krishna",
+    "tithi": "Dvadashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "editorial",
+  "sources": [
+    {
+      "type": "description",
+      "url": "https://en.wikipedia.org/wiki/Govatsa_Dwadashi",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Go-Vatsa Dvadashi",
+      "short_description": "A day of worship of cows and calves, observed on the Dvadashi of the dark fortnight of Kartik (Damodara masa), just before Dipavali, in remembrance of Lord Krishna's pastimes as a cowherd boy.",
+      "full_description": "Go-Vatsa Dvadashi falls on the Dvadashi tithi of the dark fortnight of Kartik (Damodara masa), two days before the Amavasya of Dipavali. On this day devotees worship cows and their calves, bathing and decorating them, offering them grains, and performing arati before them, in grateful remembrance of Lord Krishna's own childhood pastimes herding cows and calves in Vraja.\n\nThe cow holds a position of special reverence in Vaishnava culture, both as the mother-like giver of milk and as the constant companion of Krishna, the original cowherd boy (Govinda, \"one who pleases the cows and the senses\"). The day also traditionally marks the beginning of the Diwali festival season, and in many households it is observed alongside a fast, broken only after the evening worship of the cows and calves has been completed. The occasion serves as a reminder of the importance of compassion toward cows, who are considered sacred for their intimate connection with the pastimes of the Lord."
+    },
+    {
+      "lang": "ru",
+      "name": "Го-Ватса Двадаши",
+      "short_description": "День поклонения коровам и телятам, отмечаемый в Двадаши тёмной половины месяца Картик (Дамодара маса), незадолго до Дипавали, в память о лилах Господа Кришны как пастушка.",
+      "full_description": "Го-Ватса Двадаши отмечается в Двадаши титхи тёмной половины месяца Картик (Дамодара маса), за два дня до Амавасьи Дипавали. В этот день преданные поклоняются коровам и их телятам: омывают и украшают их, подносят им зерно и совершают перед ними арати, с благодарностью вспоминая детские лилы Господа Кришны, пасшего коров и телят во Врадже.\n\nКорова занимает особое положение в вайшнавской культуре - и как мать, дающая молоко, и как неизменная спутница Кришны, изначального пастушка (Говинды - «того, кто радует коров и чувства»). Этот день также традиционно знаменует начало сезона праздника Дивали, и во многих домах он сопровождается постом, который прерывается только после завершения вечернего поклонения коровам и телятам. Этот праздник служит напоминанием о важности сострадания к коровам, которые считаются священными благодаря их тесной связи с лилами Господа."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar, not copied from a single external source."
+}

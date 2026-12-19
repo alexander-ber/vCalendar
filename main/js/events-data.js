@@ -950,6 +950,35 @@ export const EVENTS = [
     }
   },
   {
+    "id": "editorial_go_vatsa_dvadashi",
+    "name": "Go-Vatsa Dvadashi",
+    "type": "festival",
+    "category": "festival",
+    "scope": "tithi_rule",
+    "subject": "Go-Vatsa Dvadashi",
+    "gaudiya_masa": "Damodara",
+    "paksha": "Krishna",
+    "tithi": "Dvadashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false,
+    "priority": "medium",
+    "source_status": "editorial",
+    "description": "A day of worship of cows and calves, observed on the Dvadashi of the dark fortnight of Kartik (Damodara masa), just before Dipavali, in remembrance of Lord Krishna's pastimes as a cowherd boy.",
+    "source_url": "https://en.wikipedia.org/wiki/Govatsa_Dwadashi",
+    "i18n": {
+      "en": {
+        "name": "Go-Vatsa Dvadashi",
+        "description": "A day of worship of cows and calves, observed on the Dvadashi of the dark fortnight of Kartik (Damodara masa), just before Dipavali, in remembrance of Lord Krishna's pastimes as a cowherd boy.",
+        "full_description": "Go-Vatsa Dvadashi falls on the Dvadashi tithi of the dark fortnight of Kartik (Damodara masa), two days before the Amavasya of Dipavali. On this day devotees worship cows and their calves, bathing and decorating them, offering them grains, and performing arati before them, in grateful remembrance of Lord Krishna's own childhood pastimes herding cows and calves in Vraja.\n\nThe cow holds a position of special reverence in Vaishnava culture, both as the mother-like giver of milk and as the constant companion of Krishna, the original cowherd boy (Govinda, \"one who pleases the cows and the senses\"). The day also traditionally marks the beginning of the Diwali festival season, and in many households it is observed alongside a fast, broken only after the evening worship of the cows and calves has been completed. The occasion serves as a reminder of the importance of compassion toward cows, who are considered sacred for their intimate connection with the pastimes of the Lord."
+      },
+      "ru": {
+        "name": "Го-Ватса Двадаши",
+        "description": "День поклонения коровам и телятам, отмечаемый в Двадаши тёмной половины месяца Картик (Дамодара маса), незадолго до Дипавали, в память о лилах Господа Кришны как пастушка.",
+        "full_description": "Го-Ватса Двадаши отмечается в Двадаши титхи тёмной половины месяца Картик (Дамодара маса), за два дня до Амавасьи Дипавали. В этот день преданные поклоняются коровам и их телятам: омывают и украшают их, подносят им зерно и совершают перед ними арати, с благодарностью вспоминая детские лилы Господа Кришны, пасшего коров и телят во Врадже.\n\nКорова занимает особое положение в вайшнавской культуре - и как мать, дающая молоко, и как неизменная спутница Кришны, изначального пастушка (Говинды - «того, кто радует коров и чувства»). Этот день также традиционно знаменует начало сезона праздника Дивали, и во многих домах он сопровождается постом, который прерывается только после завершения вечернего поклонения коровам и телятам. Этот праздник служит напоминанием о важности сострадания к коровам, которые считаются священными благодаря их тесной связи с лилами Господа."
+      }
+    }
+  },
+  {
     "id": "hkzp_541_гопаштами_гоштхаштами",
     "name": "Gopashtami (Goshtkhashtami)",
     "type": "festival",
@@ -1062,6 +1091,35 @@ export const EVENTS = [
         "name": "Гуру (Вьяса) Пурнима",
         "description": "В полнолуние в месяце Ашадх, традиционно празднуется Гуру Пурнима. Этот день также известен, как Вьяса Пурнима, день почитания мудреца Веда Вьясы, первого Гуру, который классифицировал Веды, записал восемнадцать Пуран и Махабхарату. В этот день, Гуру предлагают пуджу и арати ученики и последователи.",
         "full_description": "В полнолуние в месяце Ашадх, традиционно празднуется Гуру Пурнима. Этот день также известен, как Вьяса Пурнима, день почитания мудреца Веда Вьясы, первого Гуру, который классифицировал Веды, записал восемнадцать Пуран и Махабхарату. В этот день, Гуру предлагают пуджу и арати ученики и последователи.\n\nПоклонение Тебе, О Вьяса, обладающему Мудростью,\nчьи глаза подобны лепесткам лотоса.\nТы тот, Кто зажег лампаду Знания,\nзаполненную маслом Махабхараты\n\nСанскритский корень «Гу» означает темноту или невежество, «Ру» означает преодоление этой тьмы, поэтому гуру – это тот, кто рассеивает и уничтожает тьму нашего незнания и невежества. Только тот, кто удаляет без остатка тьму нашего невежества и майю, и ведет нас к Бхагавану, является Истинным Гуру.\n\nПодобно учителям в обычной школе, которые открывают знание школьникам и ведя их от незнания к знанию, так и духовный Гуру ведет своих детей-учеников от тьмы к свету, от нереальности к Реальности.\n\nКроме помощи, обучения и советов на Пути, Гуру проливает свет – понимание на мудрость писаний. «Мундака-упанишада» называет такого Гуру – Шротрия – «Кто знает истинное знание писаний».\n\nГуру играет важную роль в жизни человека, по сути Гуру – это Отец, Брат, Друг и… Гуру – это сам Ишвар, открывающий своим преданным Истину и помогающий в преодолении авидьи.\n\nМедитация на Гуру - источник медитации\nСтопы Гуру - основа пуджи\nРечь Гуру - это сокровенная мантра\nМилость Гуру - дар освобождения\n\nГуру всегда помогает своему ребенку, даже если проблемы связаны с утратой энтузиазма или жизненными проблемами, или не пониманием чего-либо… Гуру – это сама Любовь и Сострадание… Это не человек пребывающий в свете славы и почитания, а сердце Бхагавана, изливающее заботу и любовь к своим детям…"
+      }
+    }
+  },
+  {
+    "id": "editorial_hera_panchami",
+    "name": "Hera Panchami",
+    "type": "festival",
+    "category": "festival",
+    "scope": "tithi_rule",
+    "subject": "Hera Panchami",
+    "gaudiya_masa": "Vamana",
+    "paksha": "Gaura",
+    "tithi": "Panchami",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false,
+    "priority": "medium",
+    "source_status": "editorial",
+    "description": "The fifth day after Ratha Yatra, when Lakshmi Devi goes to the Gundicha temple in search of Lord Jagannath.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_festivals_observed_at_Jagannatha_Temple,_Puri",
+    "i18n": {
+      "en": {
+        "name": "Hera Panchami",
+        "description": "The fifth day after Ratha Yatra, when Lakshmi Devi goes to the Gundicha temple in search of Lord Jagannath.",
+        "full_description": "Hera Panchami falls on the fifth day of the bright fortnight of the month of Ashadha (Vamana masa), during the nine-day sojourn of Lord Jagannath, Baladeva and Subhadra at the Gundicha temple following Ratha Yatra. \"Hera\" means \"to see\" or \"to search\", and this day commemorates Goddess Lakshmi's journey from the main Jagannath temple to the Gundicha temple in search of her Lord, who left her behind when He departed for Gundicha with a promise to return.\n\nAccording to tradition, Lakshmi Devi, unable to find Jagannath upon reaching the Gundicha temple, is said to have expressed her distress and, in some tellings, playfully ordered a part of the main chariot (Nandighosha) to be damaged as a token of her displeasure before being pacified and returning to the main temple. Devotees see in this pastime the intense longing of Lakshmi for reunion with the Lord, mirroring the deep separation (viraha) felt by devotees for Krishna. The day is observed with special worship of Lakshmi Devi at Jagannath temples and related festivities marking this unique chapter of the Ratha Yatra cycle."
+      },
+      "ru": {
+        "name": "Хера Панчами",
+        "description": "Пятый день после Ратха-ятры, когда богиня Лакшми отправляется в храм Гундича на поиски Господа Джаганнатхи.",
+        "full_description": "Хера Панчами отмечается на пятый день светлой половины месяца Ашадха (Вамана маса), во время девятидневного пребывания Господа Джаганнатхи, Баладевы и Субхадры в храме Гундича после Ратха-ятры. Слово «хера» означает «видеть» или «искать», и этот день посвящён путешествию богини Лакшми из главного храма Джаганнатхи к храму Гундича в поисках своего Господа, который покинул её, отправившись в Гундичу с обещанием вернуться.\n\nСогласно преданию, не найдя Джаганнатху по прибытии в храм Гундича, богиня Лакшми выразила своё огорчение, а в некоторых версиях истории в шутливом гневе повредила часть главной колесницы (Нандигхоши) в знак своего недовольства, прежде чем была умиротворена и вернулась в главный храм. Преданные видят в этой лиле сильную тоску Лакшми по воссоединению с Господом, отражающую глубокое чувство разлуки (вираха), которое преданные испытывают по Кришне. В этот день в храмах Джаганнатхи проводится особое поклонение богине Лакшми и празднества, отмечающие эту уникальную главу цикла Ратха-ятры."
       }
     }
   },
@@ -1588,6 +1646,35 @@ export const EVENTS = [
     }
   },
   {
+    "id": "scsmath_541_sri_gita_jayanti",
+    "name": "Sri Gita Jayanti",
+    "type": "festival",
+    "category": "festival",
+    "scope": "tithi_rule",
+    "subject": "Sri Gita Jayanti",
+    "gaudiya_masa": "Keshava",
+    "paksha": "Gaura",
+    "tithi": "Ekadashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false,
+    "priority": "medium",
+    "source_status": "editorial",
+    "description": "The appearance day of Srimad Bhagavad-gita, spoken by Lord Krishna to Arjuna on the battlefield of Kurukshetra - observed on the same day as Mokshada Ekadashi.",
+    "source_url": "https://en.wikipedia.org/wiki/Bhagavad_Gita",
+    "i18n": {
+      "en": {
+        "name": "Sri Gita Jayanti",
+        "description": "The appearance day of Srimad Bhagavad-gita, spoken by Lord Krishna to Arjuna on the battlefield of Kurukshetra - observed on the same day as Mokshada Ekadashi.",
+        "full_description": "Sri Gita Jayanti commemorates the day Lord Sri Krishna spoke the Bhagavad-gita to Arjuna on the battlefield of Kurukshetra, just before the start of the great war described in the Mahabharata. Seeing Arjuna overwhelmed by grief and confusion at the prospect of fighting his own kinsmen, Krishna, acting as his charioteer and friend, delivered this timeless teaching on duty, the nature of the soul, the different paths of yoga, and surrender in devotion (bhakti) to the Supreme Lord.\n\nThis day falls on Mokshada Ekadashi, the Ekadashi of the waxing moon in the month of Margashirsha (Keshava masa), and is observed by Vaishnavas as an especially auspicious occasion for reading, hearing, and glorifying the Bhagavad-gita - the essence of all Vedic knowledge. Devotees often mark the day with recitation of the Gita, discussion of its teachings, and remembrance of Lord Krishna's compassion in personally revealing this knowledge for the benefit of all living beings."
+      },
+      "ru": {
+        "name": "Шри Гита Джаянти",
+        "description": "День явления «Бхагавад-гиты», которую Господь Кришна поведал Арджуне на поле битвы Курукшетра - отмечается в один день с Мокшада-экадаши.",
+        "full_description": "Шри Гита Джаянти - день, когда Господь Шри Кришна поведал «Бхагавад-гиту» Арджуне на поле битвы Курукшетра, перед началом великой войны, описанной в «Махабхарате». Видя, что Арджуна охвачен скорбью и смятением перед необходимостью сражаться со своими родственниками, Кришна, выступавший его колесничим и другом, дал ему это вечное наставление о долге, природе души, разных путях йоги и предании (бхакти) Верховному Господу.\n\nЭтот день совпадает с Мокшада-экадаши - экадаши растущей луны месяца Маргаширша (Кешава маса) - и отмечается вайшнавами как особенно благоприятный повод для чтения, слушания и прославления «Бхагавад-гиты» - сути всего ведического знания. Преданные в этот день нередко читают и обсуждают «Гиту», вспоминая милость Господа Кришны, лично явившего это знание на благо всех живых существ."
+      }
+    }
+  },
+  {
     "id": "sri_krishna_vasanta_rasa",
     "name": "Sri Krishna Vasanta Rasa",
     "type": "festival",
@@ -1613,6 +1700,35 @@ export const EVENTS = [
         "name": "Шри Кришна Васанта Раса",
         "description": "Шри Кришна Васанта Раса похож на осенний танец раса, только с тем различием, что он проводится весной, и все одеваются в жёлтое. Весенний танец раса Господа Кришны проходит ночью в полнолуние. Кришна, играя на флейте на берегу Ямуны во Вриндаване, пленяет сердца Шримати Радхики и всех гопи Враджа и они устремляются на встречу с ним.",
         "full_description": "Шри Кришна Васанта Раса похож на осенний танец раса, только с тем различием, что он проводится весной, и все одеваются в жёлтое. Весенний танец раса Господа Кришны проходит ночью в полнолуние. Кришна, играя на флейте на берегу Ямуны во Вриндаване, пленяет сердца Шримати Радхики и всех гопи Враджа и они устремляются на встречу с ним.\n\nВ эту ночь преданные обычно оставляют горшки со сладким рисом паяшам (один из видов сладкого риса) для наслаждения Господа во время Его танца раса."
+      }
+    }
+  },
+  {
+    "id": "editorial_tulasi_vivaha",
+    "name": "Tulasi Vivaha",
+    "type": "festival",
+    "category": "festival",
+    "scope": "tithi_rule",
+    "subject": "Tulasi Vivaha",
+    "gaudiya_masa": "Damodara",
+    "paksha": "Gaura",
+    "tithi": "Dvadashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false,
+    "priority": "medium",
+    "source_status": "editorial",
+    "description": "The ceremonial marriage of Srimati Tulasi Devi to Lord Krishna (in the form of a Shaligram-shila or Damodara murti), observed on Dvadashi following Prabodhini (Utthana) Ekadashi in the month of Kartik (Damodara masa).",
+    "source_url": "https://en.wikipedia.org/wiki/Tulasi_Vivaha",
+    "i18n": {
+      "en": {
+        "name": "Tulasi Vivaha",
+        "description": "The ceremonial marriage of Srimati Tulasi Devi to Lord Krishna (in the form of a Shaligram-shila or Damodara murti), observed on Dvadashi following Prabodhini (Utthana) Ekadashi in the month of Kartik (Damodara masa).",
+        "full_description": "Tulasi Vivaha commemorates the ceremonial wedding of Srimati Tulasi Devi, the beloved plant-form of a great devotee, to Lord Krishna, who is worshipped on this occasion in the form of a Shaligram-shila or a Damodara murti. The ceremony is performed on the Dvadashi tithi of the bright fortnight of Kartik (Damodara masa), immediately following Prabodhini (Utthana) Ekadashi, and formally concludes the auspicious month of Damodara/Kartik vrata.\n\nDevotees decorate a Tulasi plant and a Shaligram-shila or Krishna deity as bride and groom, and perform a full ceremonial marriage - complete with a canopy, auspicious songs, offerings of sugarcane and seasonal fruits, and recitation of marriage mantras - just as in a traditional wedding. The pastime reflects the deep devotion of Tulasi Devi, who is considered eternally dear to Krishna and whose leaves are an essential offering in all worship of Krishna and His deity forms. Performing or witnessing Tulasi Vivaha is considered highly auspicious, said to bestow the same merit as giving a daughter in marriage, and it also traditionally marks the beginning of the auspicious wedding season."
+      },
+      "ru": {
+        "name": "Туласи Виваха",
+        "description": "Церемониальное бракосочетание Шримати Туласи Деви с Господом Кришной (в образе шалаграма-шилы или мурти Дамодары), отмечаемое в Двадаши, следующее за Прабодхини (Уттхана) экадаши в месяце Картик (Дамодара маса).",
+        "full_description": "Туласи Виваха - это церемониальная свадьба Шримати Туласи Деви, растения, являющегося формой великой преданной, с Господом Кришной, которому в этот день поклоняются в образе шалаграма-шилы или мурти Дамодары. Церемония проводится в Двадаши титхи светлой половины месяца Картик (Дамодара маса), сразу после Прабодхини (Уттхана) экадаши, и формально завершает благоприятный месяц обета Дамодара/Картик.\n\nПреданные украшают растение Туласи и шалаграма-шилу или мурти Кришны как невесту и жениха и проводят полноценную свадебную церемонию - с балдахином, благоприятными песнопениями, подношениями сахарного тростника и сезонных фруктов, чтением свадебных мантр - точно так же, как на традиционной свадьбе. Эта лила отражает глубокую преданность Туласи Деви, которая считается вечно дорогой Кришне, а её листья - неотъемлемое подношение во всяком поклонении Кришне и Его мурти. Проведение или созерцание Туласи Вивахи считается в высшей степени благоприятным - говорится, что оно приносит такую же заслугу, как выдача замуж собственной дочери, - и традиционно знаменует начало благоприятного свадебного сезона."
       }
     }
   },
