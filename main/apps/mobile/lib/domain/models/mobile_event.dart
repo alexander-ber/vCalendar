@@ -20,6 +20,17 @@ class MobileEvent {
     required this.name,
     required this.shortDescription,
     required this.fullDescription,
+    this.classification,
+    this.fastDayType,
+    this.candidateDate,
+    this.candidateNoFastReason,
+    this.paranaType,
+    this.paranaStart,
+    this.paranaPreferredEnd,
+    this.paranaOneFifthEnd,
+    this.paranaHariVasaraEnd,
+    this.paranaDvadashiEnd,
+    this.paranaPratahEnd,
   });
 
   final String id;
@@ -48,6 +59,23 @@ class MobileEvent {
   final String name;
   final String? shortDescription;
   final String? fullDescription;
+
+  /// Diagnostic-only fields, set only on an `eventType == 'ekadashi'` event
+  /// built by `CalendarEventEngine._ekadashiFastEvent` - mirrors the data
+  /// js/app.js's `renderCalculationDetails` reads off `event.classification`/
+  /// `event.diagnostics`/`event.parana.diagnostics`. Null for every event
+  /// read back from the SQLite seed via [MobileEvent.fromMap].
+  final String? classification;
+  final String? fastDayType;
+  final String? candidateDate;
+  final String? candidateNoFastReason;
+  final String? paranaType;
+  final DateTime? paranaStart;
+  final DateTime? paranaPreferredEnd;
+  final DateTime? paranaOneFifthEnd;
+  final DateTime? paranaHariVasaraEnd;
+  final DateTime? paranaDvadashiEnd;
+  final DateTime? paranaPratahEnd;
 
   factory MobileEvent.fromMap(Map<String, Object?> map) {
     final raw = _decodeRawJson(map['raw_json'] as String?);

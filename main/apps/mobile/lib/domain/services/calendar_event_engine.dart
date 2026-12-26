@@ -207,6 +207,17 @@ class CalendarEventEngine {
       name: record?.name ?? '${fast.paksha} Ekadashi',
       shortDescription: record?.shortDescription,
       fullDescription: record?.fullDescription,
+      classification: fast.classification,
+      fastDayType: fast.fastDayType,
+      candidateDate: fast.candidateDate,
+      candidateNoFastReason: fast.candidateNoFastReason,
+      paranaType: fast.paranaType,
+      paranaStart: fast.parana.start,
+      paranaPreferredEnd: fast.parana.preferredEnd,
+      paranaOneFifthEnd: fast.parana.oneFifthEnd,
+      paranaHariVasaraEnd: fast.parana.hariVasaraEnd,
+      paranaDvadashiEnd: fast.parana.dvadashiEnd,
+      paranaPratahEnd: fast.parana.pratahEnd,
     );
   }
 
@@ -234,6 +245,8 @@ class CalendarEventEngine {
       name: isRu ? '$label — без поста' : '$label - no fast',
       shortDescription: null,
       fullDescription: null,
+      classification: notice.reason,
+      candidateDate: notice.candidateDate,
     );
   }
 
