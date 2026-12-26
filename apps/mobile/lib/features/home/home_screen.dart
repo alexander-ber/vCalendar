@@ -3732,6 +3732,13 @@ class _SelectedDayCard extends StatelessWidget {
                 timezone: currentLocation.timezone,
                 isRu: isRu,
               ),
+              const SizedBox(height: 14),
+              _CalculationDetailsCard(
+                panchanga: currentPanchanga,
+                events: events,
+                timezone: currentLocation.timezone,
+                isRu: isRu,
+              ),
             ],
           ],
         ),
@@ -4685,6 +4692,320 @@ class _EventsSection extends StatelessWidget {
       timezone: timezone,
       isRu: isRu,
     );
+  }
+}
+
+/// Mirrors js/app.js's `renderCalculationDetails` - the day's raw tithi/
+/// sunrise readings plus, for any Ekadashi/Ekadashi-notice event on the
+/// day, which classification/shift rule fired and the Parana formula's
+/// inputs. Placed last on the selected-day card, same as web's placement
+/// at the end of the "Выбранный день" panel.
+class _CalculationDetailsCard extends StatelessWidget {
+  const _CalculationDetailsCard({
+    required this.panchanga,
+    required this.events,
+    required this.timezone,
+    required this.isRu,
+  });
+
+  final PanchangaDay panchanga;
+  final List<MobileEvent> events;
+  final String timezone;
+  final bool isRu;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).extension<VCalendarColors>()!;
+    final formatter = const PanchangaFormatter();
+    final lines = <_JyotishLine>[
+      _JyotishLine(
+        isRu ? 'Восход' : 'Sunrise',
+        formatter.time(panchanga.sunrise, timezone),
+      ),
+      _JyotishLine(
+        isRu ? 'Арунодая' : 'Arunodaya',
+        formatter.time(panchanga.arunodaya, timezone),
+      ),
+      _JyotishLine(
+        isRu ? 'Титхи на восходе' : 'Tithi sunrise',
+        '${panchanga.tithiAtSunrise.name} · ${panchanga.tithiAtSunrise.angle.toStringAsFixed(2)}°',
+      ),
+      if (panchanga.tithiStart != null)
+        _JyotishLine(
+          isRu ? 'Начало титхи' : 'Tithi starts',
+          formatter.time(panchanga.tithiStart!, timezone),
+        ),
+      if (panchanga.tithiEnd != null)
+        _JyotishLine(
+          isRu ? 'Окончание титхи' : 'Tithi ending',
+          formatter.time(panchanga.tithiEnd!, timezone),
+        ),
+    ];
+
+    final ekadashiEvents = events.where(
+      (event) =>
+          event.eventType == 'ekadashi' || event.eventType == 'ekadashi_notice',
+    );
+    for (final event in ekadashiEvents) {
+      lines.addAll(_ekadashiLines(event, formatter));
+    }
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
+      ),
+      child: ExpansionTile(
+        tilePadding: const EdgeInsets.symmetric(horizontal: 12),
+        childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+        title: Text(
+          isRu ? 'Детали расчёта' : 'Calculation details',
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        children: [
+          for (final line in lines)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '${line.label}: ',
+                      style: TextStyle(
+                        color: colors.mutedText,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    TextSpan(text: line.value),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  List<_JyotishLine> _ekadashiLines(
+    MobileEvent event,
+    PanchangaFormatter formatter,
+  ) {
+    final lines = <_JyotishLine>[];
+    lines.add(_JyotishLine(isRu ? 'Название экадаши' : 'Ekadashi name', event.name));
+
+    final rule = event.classification ?? event.fastDayType ?? '';
+    final ruleLabel = _ekadashiReasonLabel(rule);
+    if (ruleLabel.isNotEmpty) {
+      lines.add(
+        _JyotishLine(isRu ? 'Правило Экадаши' : 'Ekadashi rule', ruleLabel),
+      );
+      final explanation = _ekadashiExplanation(
+        rule: rule,
+        candidateDate: event.candidateDate,
+        fastDate: event.eventType == 'ekadashi'
+            ? event.id.replaceFirst('ekadashi_', '')
+            : null,
+      );
+      if (explanation.isNotEmpty) {
+        lines.add(
+          _JyotishLine(
+            isRu ? 'Причина переноса' : 'Shift reason',
+            explanation,
+          ),
+        );
+      }
+    }
+
+    if (event.eventType == 'ekadashi') {
+      final fastDate = event.id.replaceFirst('ekadashi_', '');
+      lines.add(_JyotishLine(isRu ? 'День поста' : 'Fast date', fastDate));
+
+      if (event.paranaType != null) {
+        lines.add(
+          _JyotishLine(
+            isRu ? 'Формула парана' : 'Parana formula',
+            _localizeClassification(event.paranaType!),
+          ),
+        );
+      }
+      if (event.paranaDvadashiEnd != null) {
+        lines.add(
+          _JyotishLine(
+            isRu ? 'Начало Двадаши' : 'Dvadashi starts',
+            formatter.time(event.paranaDvadashiEnd!, timezone),
+          ),
+        );
+      }
+      if (event.paranaHariVasaraEnd != null) {
+        lines.add(
+          _JyotishLine(
+            isRu ? 'Окончание Хари-васары' : 'Hari-vasara ends',
+            formatter.time(event.paranaHariVasaraEnd!, timezone),
+          ),
+        );
+      }
+      if (event.paranaDvadashiEnd != null) {
+        lines.add(
+          _JyotishLine(
+            isRu ? 'Окончание Двадаши' : 'Dvadashi ends',
+            formatter.time(event.paranaDvadashiEnd!, timezone),
+          ),
+        );
+      }
+      if (event.paranaPreferredEnd != null) {
+        lines.add(
+          _JyotishLine(
+            isRu ? 'Окончание по 1/3 дня' : 'End by 1/3 day',
+            formatter.time(event.paranaPreferredEnd!, timezone),
+          ),
+        );
+      }
+      if (event.paranaOneFifthEnd != null) {
+        lines.add(
+          _JyotishLine(
+            isRu ? 'Окончание по 1/5 дня' : 'End by 1/5 day',
+            formatter.time(event.paranaOneFifthEnd!, timezone),
+          ),
+        );
+      }
+    }
+
+    return lines;
+  }
+
+  String _ekadashiReasonLabel(String classification) {
+    const skip = {'', 'standard', 'suddha_ekadashi', 'normal_ekadashi'};
+    if (skip.contains(classification)) return '';
+    if (classification == 'suddha_after_dashami_sunrise') return '';
+    if (classification == 'trisprsa_after_dashami_sunrise') {
+      return _localizeClassification('trisprsa');
+    }
+    return _localizeClassification(classification);
+  }
+
+  String _localizeClassification(String value) {
+    const en = {
+      'viddha': 'viddha',
+      'double_sunrise': 'two sunrises',
+      'no_sunrise': 'no sunrise',
+      'dashami_viddha_at_arunodaya': 'Dashami at arunodaya',
+      'dashami_viddha_at_sunrise': 'Dashami at sunrise',
+      'next_full_or_new_moon_is_vriddhi': 'next Pratipat/Amavasya is vriddhi',
+      'vyanjuli_mahadvadashi': 'Vyanjuli Mahadvadashi',
+      'paksavardhini_mahadvadashi': 'Paksavardhini Mahadvadashi',
+      'dvadashi_suitable_for_ekadashi_fasting': 'Dvadashi fasting day',
+      'unmilani': 'Unmilani Mahadvadashi',
+      'trisprsa': 'Trisprsa Mahadvadashi',
+      'unmilani_trisprsa': 'Unmilani Trisprsa Mahadvadashi',
+      'trisprsa_after_dashami_viddha': 'shifted after Dashami at arunodaya',
+      'suddha_after_dashami_viddha': 'shifted after Dashami at arunodaya',
+      'trisprsa_after_dashami_sunrise':
+          'shifted from previous day: Dashami at sunrise',
+      'suddha_after_dashami_sunrise':
+          'shifted from previous day: Dashami at sunrise',
+      'nakshatra_mahadvadashi': 'nakshatra Mahadvadashi',
+      'not_suitable_for_fast': 'not suitable for fast',
+      'dashami_viddha_at_arunodaya ': 'Dashami at arunodaya',
+      'tomorrow_is_unmilani': 'tomorrow is Unmilani',
+      'ekadashi_has_no_sunrise': 'Ekadashi has no sunrise',
+      'next_day_is_vyanjuli_mahadvadashi': 'tomorrow is Vyanjuli Mahadvadashi',
+      'next_full_or_new_moon_is_vriddhi ': 'next Pratipat/Amavasya is vriddhi',
+      'today_is_unmilani': 'today is Unmilani',
+      'today_is_unmilani_trisprsa': 'today is Unmilani Trisprsa',
+    };
+    const ru = {
+      'viddha': 'виддха',
+      'double_sunrise': 'два восхода',
+      'no_sunrise': 'без восхода',
+      'dashami_viddha_at_arunodaya': 'Дашами на арунодае',
+      'dashami_viddha_at_sunrise': 'Дашами на восходе',
+      'next_full_or_new_moon_is_vriddhi':
+          'следующая Пратипад/Амавасья - вриддхи',
+      'vyanjuli_mahadvadashi': 'Вьянджули махадвадаши',
+      'paksavardhini_mahadvadashi': 'Пакшавардхини махадвадаши',
+      'dvadashi_suitable_for_ekadashi_fasting': 'пост на Двадаши',
+      'unmilani': 'Унмилани махадвадаши',
+      'trisprsa': 'Триспрша махадвадаши',
+      'unmilani_trisprsa': 'Унмилани триспрша махадвадаши',
+      'trisprsa_after_dashami_viddha': 'перенос: Дашами на арунодае',
+      'suddha_after_dashami_viddha': 'перенос: Дашами на арунодае',
+      'trisprsa_after_dashami_sunrise':
+          'перенос с предыдущего дня: Дашами на восходе',
+      'suddha_after_dashami_sunrise':
+          'перенос с предыдущего дня: Дашами на восходе',
+      'nakshatra_mahadvadashi': 'накшатра махадвадаши',
+      'not_suitable_for_fast': 'не подходит для поста',
+      'tomorrow_is_unmilani': 'завтра Унмилани',
+      'ekadashi_has_no_sunrise': 'Экадаши без восхода',
+      'next_day_is_vyanjuli_mahadvadashi': 'завтра Вьянджули махадвадаши',
+      'today_is_unmilani': 'сегодня Унмилани',
+      'today_is_unmilani_trisprsa': 'сегодня Унмилани Триспрша',
+    };
+    final map = isRu ? ru : en;
+    return map[value] ?? value;
+  }
+
+  String _ekadashiExplanation({
+    required String rule,
+    String? candidateDate,
+    String? fastDate,
+  }) {
+    final hasSpan =
+        candidateDate != null && fastDate != null && candidateDate != fastDate;
+    final spanRu = hasSpan ? ' ($candidateDate и $fastDate)' : '';
+    final spanEn = hasSpan ? ' ($candidateDate and $fastDate)' : '';
+    final en = <String, String>{
+      'unmilani':
+          'Ekadashi is present at two consecutive sunrises$spanEn; by the Unmilani rule the fast is observed on the second solar day.',
+      'unmilani_trisprsa':
+          'Ekadashi is present at two consecutive sunrises$spanEn, and the following Dvadashi/Trayodashi condition makes it Unmilani Trisprsa; the fast is observed on the second solar day.',
+      'trisprsa':
+          'Dvadashi is not available at the next sunrise in the normal way, so the fast follows the Trisprsa Mahadvadashi rule.',
+      'trisprsa_after_dashami_viddha':
+          'The previous Ekadashi candidate was Dashami-viddha at arunodaya; the fast shifts to the next suitable Trisprsa day.',
+      'suddha_after_dashami_viddha':
+          'The previous Ekadashi candidate was Dashami-viddha at arunodaya; the fast shifts to the next clean Ekadashi day.',
+      'trisprsa_after_dashami_sunrise':
+          'The previous solar day began with Dashami at sunrise and Ekadashi started later; the fast is observed on the next suitable Trisprsa day.',
+      'suddha_after_dashami_sunrise':
+          'The previous solar day began with Dashami at sunrise and Ekadashi started later; the fast is observed on the next clean Ekadashi day.',
+      'vyanjuli_mahadvadashi':
+          'Dvadashi extends across two sunrises, so the fast follows the Vyanjuli Mahadvadashi rule.',
+      'paksavardhini_mahadvadashi':
+          'The next Pratipat after Gaura paksha or Amavasya after Krishna paksha is vriddhi, so the fast follows the Paksavardhini Mahadvadashi rule.',
+      'dvadashi_suitable_for_ekadashi_fasting':
+          'Ekadashi was affected by Dashami at arunodaya; the suitable fasting day is Dvadashi.',
+      'no_sunrise':
+          'Ekadashi does not touch sunrise on a solar day, so the fast shifts to the next suitable day.',
+    };
+    final ru = <String, String>{
+      'unmilani':
+          'Экадаши присутствует на двух восходах подряд$spanRu; по правилу Унмилани пост соблюдается во второй солнечный день.',
+      'unmilani_trisprsa':
+          'Экадаши присутствует на двух восходах подряд$spanRu, а следующее условие Двадаши/Трайодаши делает случай Унмилани Триспрша; пост соблюдается во второй солнечный день.',
+      'trisprsa':
+          'Двадаши не доступна на следующем восходе обычным образом, поэтому пост определяется по правилу Триспрша Махадвадаши.',
+      'trisprsa_after_dashami_viddha':
+          'Предыдущий кандидат Экадаши был Дашами-виддха на арунодае; пост переносится на следующий подходящий день Триспрша.',
+      'suddha_after_dashami_viddha':
+          'Предыдущий кандидат Экадаши был Дашами-виддха на арунодае; пост переносится на следующий чистый день Экадаши.',
+      'trisprsa_after_dashami_sunrise':
+          'Предыдущий солнечный день начался с Дашами на восходе, а Экадаши началась позже; пост соблюдается в следующий подходящий день Триспрша.',
+      'suddha_after_dashami_sunrise':
+          'Предыдущий солнечный день начался с Дашами на восходе, а Экадаши началась позже; пост соблюдается в следующий чистый день Экадаши.',
+      'vyanjuli_mahadvadashi':
+          'Двадаши растянулась на два восхода подряд, поэтому пост определяется по правилу Вьянджули Махадвадаши.',
+      'paksavardhini_mahadvadashi':
+          'Следующая Пратипад после Гаура-пакши или Амавасья после Кришна-пакши является вриддхи, поэтому пост определяется по правилу Пакшавардхини Махадвадаши.',
+      'dvadashi_suitable_for_ekadashi_fasting':
+          'Экадаши была затронута Дашами на арунодае; подходящим днём поста становится Двадаши.',
+      'no_sunrise':
+          'Экадаши не попала на восход ни одного солнечного дня, поэтому пост переносится на следующий подходящий день.',
+    };
+    final map = isRu ? ru : en;
+    return map[rule] ?? '';
   }
 }
 
