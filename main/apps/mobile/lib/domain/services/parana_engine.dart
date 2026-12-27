@@ -17,6 +17,7 @@ class ParanaResult {
     this.hariVasaraEnd,
     this.dvadashiEnd,
     this.pratahEnd,
+    this.dvadashiStart,
   });
 
   final DateTime date;
@@ -33,6 +34,7 @@ class ParanaResult {
   final DateTime? hariVasaraEnd;
   final DateTime? dvadashiEnd;
   final DateTime? pratahEnd;
+  final DateTime? dvadashiStart;
 }
 
 /// Computes the Ekadashi Parana (fast-breaking) time window. A direct,
@@ -238,6 +240,7 @@ class ParanaEngine {
       hariVasaraEnd: hariVasaraEnd,
       dvadashiEnd: dvadashiEnd,
       pratahEnd: pratahEnd,
+      dvadashiStart: dvadashiStart,
     );
   }
 

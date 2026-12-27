@@ -1,6 +1,8 @@
 import '../models/calendar_location.dart';
+import '../models/ekadashi_trace.dart';
 import '../models/mobile_event.dart';
 import '../models/panchanga_day.dart';
+import '../rules/fact_functions.dart';
 import 'ekadashi_classifier.dart';
 import 'event_matcher.dart';
 import 'generated_calendar_events.dart';
@@ -27,8 +29,10 @@ class CalendarEventEngine {
        _matcher = EventMatcher(calculator: calculator),
        _generated = const GeneratedCalendarEvents(),
        _parana = ParanaEngine(engineRules),
-       _calculator = calculator;
+       _calculator = calculator,
+       _search = TithiBoundarySearch(calculator);
 
+  final TithiBoundarySearch _search;
   final EkadashiClassifier _classifier;
   final EventMatcher _matcher;
   final GeneratedCalendarEvents _generated;
@@ -131,7 +135,7 @@ class CalendarEventEngine {
         key: key,
         ekadashi: ekadashi,
         ekadashiRecords: ekadashiRecords,
-        location: location,
+        days: days,
         isRu: isRu,
       );
 
@@ -155,19 +159,31 @@ class CalendarEventEngine {
     required String key,
     required EkadashiRangeResult ekadashi,
     required List<MobileEvent> ekadashiRecords,
-    required CalendarLocation location,
+    required List<PanchangaDay> days,
     required bool isRu,
   }) {
     final events = <MobileEvent>[];
 
     final fast = ekadashi.fastsByFastDate[key];
     if (fast != null) {
-      events.add(_ekadashiFastEvent(fast, ekadashiRecords, isRu));
+      final trace = _ekadashiTrace(
+        days: days,
+        targetNumber: fast.targetNumber,
+        candidateDate: fast.candidateDate,
+        lastDate: _dateKey(fast.parana.date),
+      );
+      events.add(_ekadashiFastEvent(fast, ekadashiRecords, isRu, trace));
     }
 
     final notice = ekadashi.noFastByCandidateDate[key];
     if (notice != null) {
-      events.add(_ekadashiNoFastEvent(notice, isRu));
+      final trace = _ekadashiTrace(
+        days: days,
+        targetNumber: notice.targetNumber,
+        candidateDate: notice.candidateDate,
+        lastDate: null,
+      );
+      events.add(_ekadashiNoFastEvent(notice, isRu, trace));
     }
 
     // Parana entry is shown on fast_date + 1 - find any fast whose parana
@@ -186,6 +202,7 @@ class CalendarEventEngine {
     EkadashiFast fast,
     List<MobileEvent> ekadashiRecords,
     bool isRu,
+    EkadashiTrace? trace,
   ) {
     final record = _resolveEkadashiRecord(fast, ekadashiRecords);
     return MobileEvent(
@@ -218,10 +235,85 @@ class CalendarEventEngine {
       paranaHariVasaraEnd: fast.parana.hariVasaraEnd,
       paranaDvadashiEnd: fast.parana.dvadashiEnd,
       paranaPratahEnd: fast.parana.pratahEnd,
+      paranaDvadashiStart: fast.parana.dvadashiStart,
+      ekadashiTrace: trace,
     );
   }
 
-  MobileEvent _ekadashiNoFastEvent(EkadashiNoFast notice, bool isRu) {
+  /// Gathers the tithi intervals and per-day arunodaya/sunrise tithis an
+  /// Ekadashi decision was made from. [lastDate] null = stop at the first
+  /// sunrise after Ekadashi ended (no-fast notices have no parana day).
+  EkadashiTrace? _ekadashiTrace({
+    required List<PanchangaDay> days,
+    required int targetNumber,
+    required String candidateDate,
+    required String? lastDate,
+  }) {
+    final candidateIndex = days.indexWhere(
+      (d) => _dateKey(d.date) == candidateDate,
+    );
+    if (candidateIndex < 0) return null;
+    final dvadashiNumber = targetNumber + 1;
+    // Ekadashi lasts < 27h, so 36h before the candidate sunrise is always
+    // before this Ekadashi began and well after the previous one.
+    final ekadashiStart = _search.tithiStartAfter(
+      days[candidateIndex].sunrise.subtract(const Duration(hours: 36)),
+      targetNumber,
+      maxHours: 96,
+    );
+    final ekadashiEnd = ekadashiStart == null
+        ? null
+        : _search.tithiEndAfter(ekadashiStart, targetNumber);
+    final dvadashiStart = ekadashiStart == null
+        ? null
+        : _search.tithiStartAfter(ekadashiStart, dvadashiNumber, maxHours: 72);
+    final dvadashiEnd = dvadashiStart == null
+        ? null
+        : _search.tithiEndAfter(dvadashiStart, dvadashiNumber);
+
+    var firstIndex = candidateIndex;
+    if (ekadashiStart != null) {
+      while (firstIndex > 0 && days[firstIndex].sunrise.isAfter(ekadashiStart)) {
+        firstIndex -= 1;
+      }
+    }
+    var lastIndex = candidateIndex;
+    if (lastDate != null) {
+      final index = days.indexWhere((d) => _dateKey(d.date) == lastDate);
+      if (index > lastIndex) lastIndex = index;
+    }
+    final traceEnd = lastDate != null ? dvadashiEnd : ekadashiEnd;
+    if (traceEnd != null) {
+      while (lastIndex + 1 < days.length &&
+          !days[lastIndex].sunrise.isAfter(traceEnd)) {
+        lastIndex += 1;
+      }
+    }
+
+    return EkadashiTrace(
+      targetNumber: targetNumber,
+      ekadashiStart: ekadashiStart,
+      ekadashiEnd: ekadashiEnd,
+      dvadashiStart: dvadashiStart,
+      dvadashiEnd: dvadashiEnd,
+      days: [
+        for (var i = firstIndex; i <= lastIndex; i += 1)
+          EkadashiTraceDay(
+            date: _dateKey(days[i].date),
+            arunodaya: days[i].arunodaya,
+            sunrise: days[i].sunrise,
+            tithiAtArunodaya: _calculator.tithiInfo(days[i].arunodaya),
+            tithiAtSunrise: days[i].tithiAtSunrise,
+          ),
+      ],
+    );
+  }
+
+  MobileEvent _ekadashiNoFastEvent(
+    EkadashiNoFast notice,
+    bool isRu,
+    EkadashiTrace? trace,
+  ) {
     final paksha = notice.targetNumber == 11 ? 'Gaura' : 'Krishna';
     final label = isRu
         ? (paksha == 'Gaura' ? 'Гаура Экадаши' : 'Кришна Экадаши')
@@ -247,6 +339,7 @@ class CalendarEventEngine {
       fullDescription: null,
       classification: notice.reason,
       candidateDate: notice.candidateDate,
+      ekadashiTrace: trace,
     );
   }
 
