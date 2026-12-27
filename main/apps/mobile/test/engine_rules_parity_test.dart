@@ -493,7 +493,7 @@ void main() {
             final previousDay = index > 0 ? days[index - 1] : null;
             final nextDay = index + 1 < days.length ? days[index + 1] : null;
 
-            final matched = matcher.matchEventsForDay(
+            final matchedWithReasons = matcher.matchEventsWithReasonsForDay(
               day: day,
               events: genericEventRules,
               timezone: location.timezone,
@@ -501,6 +501,10 @@ void main() {
               previousDay: previousDay,
               ekadashiFastsByDate: ekadashiResult.fastsByFastDate,
             );
+            final matched = matchedWithReasons.map((m) => m.event).toList();
+            final reasonById = {
+              for (final m in matchedWithReasons) m.event.id: m.reason,
+            };
             // Exclude shifted events from the raw-match comparison too: a
             // matchEventsForDay hit for a shifted event happens on its RAW
             // tithi day, but the fixture only records where it ends up
@@ -542,6 +546,17 @@ void main() {
               if (rule.anchorEventId != null) continue;
               if (rule.observanceOffsetDays != 0) continue;
               expectedIds.add(id);
+              // The calculation-details explanation must agree too: the
+              // reason the web matcher gave must be the one Dart gives.
+              final expectedReason = event['match_reason'] as String?;
+              final actualReason = reasonById[id];
+              if (expectedReason != null &&
+                  actualReason != null &&
+                  expectedReason != actualReason) {
+                mismatches.add(
+                  '$locationId $date $id: reason web=$expectedReason dart=$actualReason',
+                );
+              }
             }
 
             final missing = expectedIds.difference(matchedIds);

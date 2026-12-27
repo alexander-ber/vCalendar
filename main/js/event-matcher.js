@@ -191,6 +191,10 @@ function matchSpecialEvent(day, event, timezone, nextDay, previousDay, ekadashiB
   return null;
 }
 
+// Returns why the event matches today (a reason code), NO_MATCH when the
+// table decided against today, or null when the table doesn't apply.
+const NO_MATCH = "-";
+
 function matchGenericGcalTithiEvent(day, event, nextDay, previousDay) {
   if (event.timing_rule && event.timing_rule !== "sunrise_based") return null;
   if (!nextDay || !previousDay) return null;
@@ -203,33 +207,52 @@ function matchGenericGcalTithiEvent(day, event, nextDay, previousDay) {
   const beforeTarget = previousTithiNumber(target);
   const afterTarget = nextTithiNumber(target);
 
-  if (today === target && previous !== target) return true;
-  if (today === target && tomorrow === target) return true;
-  if (previous === beforeTarget && today === afterTarget) return true;
+  if (today === target && previous !== target) return tomorrow === target ? "vriddhi_first" : "sunrise";
+  if (today === target && tomorrow === target) return "vriddhi_first";
+  if (previous === beforeTarget && today === afterTarget) return "ksaya_next_day";
   // A ksaya target normally moves to the next day (line above), but when
   // that next day already belongs to the following masa (e.g. a ksaya
   // Purnima closing a Gaudiya month) the masa check rejects it there and the
   // event would vanish. Keep it on the day the tithi begins instead - the
   // way Sri Chaitanya Saraswat Math's calendar lists such days.
-  if (today === beforeTarget && tomorrow === afterTarget && !masaMatches(nextDay, event)) return true;
-  if (isPreviousOrEarlierInPaksha(previous, target) && today === target && tomorrow === afterTarget) return true;
-  return false;
+  if (today === beforeTarget && tomorrow === afterTarget && !masaMatches(nextDay, event)) return "ksaya_masa_boundary";
+  if (isPreviousOrEarlierInPaksha(previous, target) && today === target && tomorrow === afterTarget) return "sunrise";
+  return NO_MATCH;
+}
+
+// Why `event` lands on `day`: "special" (bespoke festival procedure),
+// "sunrise", "vriddhi_first", "ksaya_next_day", "ksaya_masa_boundary",
+// "noon_based"/"midnight_based" (tithi at that rule time), or null when the
+// event does not match this day. The single source for both matching and
+// the calculation-details explanation shown in the UI.
+export function eventMatchReason(day, event, timezone, nextDay = null, previousDay = null, ekadashiByDate = null) {
+  if (event.disabled) return null;
+  if (event.anchor_event_id) return null;
+  if (event.source_status === "needs_exact_lunar_rule") return null;
+  if (!event.masa && !event.gaudiya_masa) return null;
+  if (!event.paksha || !event.tithi) return null;
+  const special = matchSpecialEvent(day, event, timezone, nextDay, previousDay, ekadashiByDate);
+  if (special !== null) return special ? "special" : null;
+  if (!masaMatches(day, event)) return null;
+  if (day.lunar.masa_type === "adhika" && !event.allow_in_adhika) return null;
+  const genericGcal = matchGenericGcalTithiEvent(day, event, nextDay, previousDay);
+  if (genericGcal !== null) return genericGcal === NO_MATCH ? null : genericGcal;
+  const ruleTithi = tithiAtRuleTime(day, event, timezone);
+  if (!tithiMatches(ruleTithi, event)) return null;
+  return event.timing_rule === "noon_based" || event.timing_rule === "midnight_based" ? event.timing_rule : "sunrise";
+}
+
+export function matchEventsWithReasonsForDay(day, events, timezone, nextDay = null, previousDay = null, ekadashiByDate = null) {
+  const matches = [];
+  for (const event of events) {
+    const reason = eventMatchReason(day, event, timezone, nextDay, previousDay, ekadashiByDate);
+    if (reason) matches.push({ event, reason });
+  }
+  return matches;
 }
 
 export function matchEventsForDay(day, events, timezone, nextDay = null, previousDay = null, ekadashiByDate = null) {
-  return events.filter((event) => {
-    if (event.disabled) return false;
-    if (event.anchor_event_id) return false;
-    if (event.source_status === "needs_exact_lunar_rule") return false;
-    if (!event.masa && !event.gaudiya_masa) return false;
-    if (!event.paksha || !event.tithi) return false;
-    const special = matchSpecialEvent(day, event, timezone, nextDay, previousDay, ekadashiByDate);
-    if (special !== null) return special;
-    if (!masaMatches(day, event)) return false;
-    if (day.lunar.masa_type === "adhika" && !event.allow_in_adhika) return false;
-    const genericGcal = matchGenericGcalTithiEvent(day, event, nextDay, previousDay);
-    if (genericGcal !== null) return genericGcal;
-    const ruleTithi = tithiAtRuleTime(day, event, timezone);
-    return tithiMatches(ruleTithi, event);
-  });
+  return matchEventsWithReasonsForDay(day, events, timezone, nextDay, previousDay, ekadashiByDate).map((match) => match.event);
 }
+
+export { targetTithiNumber, tithiAtRuleTime };

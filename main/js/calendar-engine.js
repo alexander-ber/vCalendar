@@ -12,7 +12,7 @@ import {
 } from "./date-utils.js?v=20260528-8";
 import { masaForDate } from "./masa-engine.js?v=20260704-1";
 import { buildEkadashiEvents } from "./ekadashi-engine.js?v=20261119-1";
-import { matchEventsForDay } from "./event-matcher.js?v=20261227-1";
+import { matchEventsWithReasonsForDay, targetTithiNumber, tithiAtRuleTime } from "./event-matcher.js?v=20261227-2";
 import { computeSimpleTithiParana } from "./parana-engine.js?v=20261119-1";
 import { calculateAmritaMahendra } from "./amrita-mahendra-engine.js?v=20260704-1";
 import { amritaMahendraTemplateForDay } from "./amrita-mahendra-data.js?v=20260711-1";
@@ -319,11 +319,62 @@ function addEventOnce(day, event) {
   day.events.push(event);
 }
 
-function cloneAnchoredEvent(event, anchorDay) {
+function cloneAnchoredEvent(event, anchorDay, anchorEvent) {
   return {
     ...event,
     calculated_from_event_id: event.anchor_event_id,
-    anchor_date: anchorDay.date
+    anchor_date: anchorDay.date,
+    match: {
+      reason: "anchor",
+      anchor_date: anchorDay.date,
+      anchor_event: { id: anchorEvent.id, name: anchorEvent.name, i18n: anchorEvent.i18n },
+      offset_days: Number(event.observance_offset_days || 0)
+    }
+  };
+}
+
+// Interval of the event's target tithi around `day`: the one standing at
+// this sunrise, or (ksaya cases) the one falling between the neighbouring
+// sunrises. Display-only diagnostics for the calculation-details panel.
+function targetTithiIntervalNear(day, previousDay, nextDay, target) {
+  let reference = day.lunar.tithi_at_sunrise.number === target ? day.astronomy.sunrise : null;
+  if (!reference) {
+    const from = (previousDay || day).astronomy.sunrise;
+    const to = (nextDay || day).astronomy.sunrise;
+    reference = findTithiIntervalBetween(from, to, target)?.start || null;
+  }
+  if (!reference) return null;
+  return { start: findTithiStartBefore(reference, target), end: findTithiEndAfter(reference, target) };
+}
+
+function matchTraceDay(day) {
+  return {
+    date: day.date,
+    sunrise: day.astronomy.sunrise,
+    tithi: day.lunar.tithi_at_sunrise.name,
+    tithi_number: day.lunar.tithi_at_sunrise.number,
+    masa: day.masa.normal_masa_name
+  };
+}
+
+// Why a rule-matched event sits on its day - attached to a per-day copy so
+// the shared EVENTS records are never mutated.
+function withMatchTrace(event, reason, day, previousDay, nextDay, timezone) {
+  const target = targetTithiNumber(event);
+  const interval = target ? targetTithiIntervalNear(day, previousDay, nextDay, target) : null;
+  const ruleTime = reason === "noon_based" || reason === "midnight_based" ? tithiAtRuleTime(day, event, timezone) : null;
+  return {
+    ...event,
+    match: {
+      reason,
+      matched_date: day.date,
+      offset_days: Number(event.observance_offset_days || 0),
+      target_tithi_number: target,
+      tithi_start: interval?.start || null,
+      tithi_end: interval?.end || null,
+      rule_time_tithi: ruleTime?.name || null,
+      days: [previousDay, day, nextDay].filter(Boolean).map(matchTraceDay)
+    }
   };
 }
 
@@ -338,7 +389,7 @@ function addAnchorDependentEvents(days, events) {
         if (dependent.anchor_event_id !== anchorEvent.id) continue;
         const offset = Number(dependent.observance_offset_days || 0);
         const targetDay = byDate.get(addDaysToLocalDate(anchorDay.date, offset));
-        addEventOnce(targetDay, cloneAnchoredEvent(dependent, anchorDay));
+        addEventOnce(targetDay, cloneAnchoredEvent(dependent, anchorDay, anchorEvent));
       }
     }
   }
@@ -511,7 +562,9 @@ function attachEvents(days, location, rules, events) {
   const shiftedEventsByDate = new Map();
   for (let i = 0; i < days.length; i += 1) {
     const day = days[i];
-    const generatedEvents = matchEventsForDay(day, events, location.timezone, days[i + 1] || null, days[i - 1] || null, ekadashiByDate);
+    const generatedEvents = matchEventsWithReasonsForDay(day, events, location.timezone, days[i + 1] || null, days[i - 1] || null, ekadashiByDate).map(
+      ({ event, reason }) => withMatchTrace(event, reason, day, days[i - 1] || null, days[i + 1] || null, location.timezone)
+    );
     const vrataEvents = ekadashiByDate.get(day.date) || [];
     const currentShiftedEvents = shiftedEventsByDate.get(day.date) || [];
     const currentGeneratedEvents = generatedEvents.filter((event) => {

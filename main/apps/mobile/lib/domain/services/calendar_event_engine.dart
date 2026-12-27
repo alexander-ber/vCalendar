@@ -1,5 +1,6 @@
 import '../models/calendar_location.dart';
 import '../models/ekadashi_trace.dart';
+import '../models/event_match_trace.dart';
 import '../models/mobile_event.dart';
 import '../models/panchanga_day.dart';
 import '../rules/fact_functions.dart';
@@ -83,14 +84,28 @@ class CalendarEventEngine {
       final nextDay = i + 1 < days.length ? days[i + 1] : null;
       final previousDay = i > 0 ? days[i - 1] : null;
 
-      final matched = _matcher.matchEventsForDay(
-        day: day,
-        events: genericEventRules,
-        timezone: location.timezone,
-        nextDay: nextDay,
-        previousDay: previousDay,
-        ekadashiFastsByDate: ekadashi.fastsByFastDate,
-      );
+      final matched = _matcher
+          .matchEventsWithReasonsForDay(
+            day: day,
+            events: genericEventRules,
+            timezone: location.timezone,
+            nextDay: nextDay,
+            previousDay: previousDay,
+            ekadashiFastsByDate: ekadashi.fastsByFastDate,
+          )
+          .map(
+            (m) => m.event.withMatchTrace(
+              _matchTrace(
+                m.event,
+                m.reason,
+                day,
+                previousDay,
+                nextDay,
+                location.timezone,
+              ),
+            ),
+          )
+          .toList(growable: false);
 
       // Mirrors js/calendar-engine.js:410-428 `attachEvents`'s per-day
       // shift: a matched event with observance_offset_days != 0 moves to
@@ -273,7 +288,8 @@ class CalendarEventEngine {
 
     var firstIndex = candidateIndex;
     if (ekadashiStart != null) {
-      while (firstIndex > 0 && days[firstIndex].sunrise.isAfter(ekadashiStart)) {
+      while (firstIndex > 0 &&
+          days[firstIndex].sunrise.isAfter(ekadashiStart)) {
         firstIndex -= 1;
       }
     }
@@ -433,6 +449,61 @@ class CalendarEventEngine {
     return null;
   }
 
+  // ---- calculation-details trace for rule-matched events ----
+
+  /// Mirrors js/calendar-engine.js `withMatchTrace`: display-only data
+  /// explaining why [event] sits on [day]; [reason] is the matcher's own.
+  EventMatchTrace _matchTrace(
+    MobileEvent event,
+    String reason,
+    PanchangaDay day,
+    PanchangaDay? previousDay,
+    PanchangaDay? nextDay,
+    String timezone,
+  ) {
+    final target = _matcher.targetTithiNumber(event);
+    DateTime? start;
+    DateTime? end;
+    if (target != null) {
+      DateTime? reference = day.tithiAtSunrise.number == target
+          ? day.sunrise
+          : null;
+      reference ??= _search
+          .tithiIntervalBetween(
+            (previousDay ?? day).sunrise,
+            (nextDay ?? day).sunrise,
+            target,
+          )
+          ?.start;
+      if (reference != null) {
+        start = _search.tithiStartBefore(reference, target, maxHours: 48);
+        end = _search.tithiEndAfter(reference, target, maxHours: 48);
+      }
+    }
+    final ruleTime = reason == 'noon_based' || reason == 'midnight_based'
+        ? _matcher.tithiAtRuleTime(day, event, timezone)
+        : null;
+    return EventMatchTrace(
+      reason: reason,
+      matchedDate: _dateKey(day.date),
+      offsetDays: event.observanceOffsetDays,
+      targetTithiNumber: target,
+      tithiStart: start,
+      tithiEnd: end,
+      ruleTimeTithi: ruleTime,
+      days: [
+        for (final d in [previousDay, day, nextDay])
+          if (d != null)
+            EventMatchTraceDay(
+              date: _dateKey(d.date),
+              sunrise: d.sunrise,
+              tithi: d.tithiAtSunrise,
+              masa: d.normalMasaName,
+            ),
+      ],
+    );
+  }
+
   // ---- anchor-dependent events (js/calendar-engine.js:321-344) ----
 
   void _addAnchorDependentEvents(
@@ -459,7 +530,16 @@ class CalendarEventEngine {
           final targetKey = dayKeys[targetIndex];
           final list = byDate.putIfAbsent(targetKey, () => []);
           if (list.any((e) => e.id == dependent.id)) continue;
-          list.add(dependent);
+          list.add(
+            dependent.withMatchTrace(
+              EventMatchTrace(
+                reason: 'anchor',
+                offsetDays: dependent.observanceOffsetDays,
+                anchorDate: anchorKey,
+                anchorEventName: anchorEvent.name,
+              ),
+            ),
+          );
         }
       }
     }
@@ -499,7 +579,9 @@ class CalendarEventEngine {
       final key = _dateKey(days[index].date);
       final list = byDate[key];
       if (list == null) continue;
-      final eventIndex = list.indexWhere((e) => e.id == _bhishmaPanchakaBeginId);
+      final eventIndex = list.indexWhere(
+        (e) => e.id == _bhishmaPanchakaBeginId,
+      );
       if (eventIndex == -1) continue;
       final event = list.removeAt(eventIndex);
       fastList.add(event);

@@ -75,7 +75,8 @@ function eventFixture(event) {
     fast_day_type: event.fast_day_type ?? null,
     parana_type: event.parana_type ?? null,
     parana: event.parana ? paranaFixture(event.parana) : null,
-    anchor_date: event.anchor_date ?? null
+    anchor_date: event.anchor_date ?? null,
+    match_reason: event.match?.reason ?? null
   };
 }
 
