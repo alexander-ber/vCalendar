@@ -1,4 +1,4 @@
-import { generateCalendarRange, periodMarkerForDate, viewModelForDay } from "./calendar-engine.js?v=20261227-1";
+import { generateCalendarRange, periodMarkerForDate, viewModelForDay } from "./calendar-engine.js?v=20261227-2";
 import { EVENTS } from "./events-data.js?v=20261227-1";
 import { LOCATIONS } from "./locations-data.js?v=20260704-1";
 import { RULES } from "./rules-data.js?v=20260703-1";
@@ -250,6 +250,11 @@ const I18N = {
     ekadashiRule: "Ekadashi rule",
     shiftReason: "Shift reason",
     shiftCalculation: "Shift calculation",
+    festivalEvent: "Festival",
+    festivalRule: "Date rule",
+    festivalTithi: "Tithi of the rule",
+    festivalSunrises: "Tithi at sunrise",
+    festivalConclusion: "Why this day",
     checkedTithi: "Checked tithi",
     tithiInterval: "Tithi interval",
     firstSunrise: "First sunrise",
@@ -458,6 +463,11 @@ const I18N = {
     ekadashiRule: "Правило Экадаши",
     shiftReason: "Причина переноса",
     shiftCalculation: "Расчёт переноса",
+    festivalEvent: "Праздник",
+    festivalRule: "Правило даты",
+    festivalTithi: "Титхи правила",
+    festivalSunrises: "Титхи на восходах",
+    festivalConclusion: "Почему этот день",
     checkedTithi: "Проверяемая титхи",
     tithiInterval: "Интервал титхи",
     firstSunrise: "Первый восход",
@@ -1280,14 +1290,91 @@ function renderCalculationDetails(day, model, ekadashiEvents, paranaEvents) {
     [tr("latestEnd"), localizeAvailability(event.parana?.absolute_end)]
   ]);
 
+  const festivalRows = (day.events || []).filter((event) => event.match).flatMap((event) => festivalMatchRows(event, day.location.timezone));
+
   return `
     <details class="diagnostic diagnostic-panel">
       <summary>${tr("calculationDetails")}</summary>
       <dl class="diagnostic-grid">
-        ${renderDiagnosticRows([...baseRows, ...ekadashiRows, ...shiftRows, ...ekadashiParanaRows, ...paranaRows])}
+        ${renderDiagnosticRows([...baseRows, ...ekadashiRows, ...shiftRows, ...ekadashiParanaRows, ...paranaRows, ...festivalRows])}
       </dl>
     </details>
   `;
+}
+
+// Calculation-details rows explaining why a rule-matched festival sits on
+// this day - reads the `match` trace calendar-engine attaches from the
+// matcher's own decision (js/event-matcher.js eventMatchReason).
+function festivalMatchRows(event, timezone) {
+  const match = event.match;
+  const ru = currentLanguage === "ru";
+  const shortDate = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}` : "");
+  const name = localizeEventName(event);
+  if (match.reason === "anchor") {
+    const anchorName = localizeEventName(match.anchor_event || {});
+    const offset = match.offset_days;
+    const n = Math.abs(offset);
+    const ruDays = n % 10 === 1 && n % 100 !== 11 ? "день" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "дня" : "дней";
+    const offsetText = offset === 0 ? (ru ? "в тот же день" : "on the same day") : `${offset > 0 ? "+" : "−"}${n} ${ru ? ruDays : n === 1 ? "day" : "days"}`;
+    return [
+      [tr("festivalEvent"), name],
+      [
+        tr("festivalConclusion"),
+        ru
+          ? `Дата считается от события «${anchorName}» (${shortDate(match.anchor_date)}): ${offsetText}.`
+          : `Dated from “${anchorName}” (${shortDate(match.anchor_date)}): ${offsetText}.`
+      ]
+    ];
+  }
+  const tithiLabel = event.tithi === "Purnima" || event.tithi === "Amavasya" ? event.tithi : `${event.paksha} ${event.tithi}`;
+  const masaLabel = event.gaudiya_masa ? `${event.gaudiya_masa} masa` : event.masa || "";
+  const timing =
+    event.timing_rule === "noon_based"
+      ? ru ? "в полдень" : "at noon"
+      : event.timing_rule === "midnight_based"
+        ? ru ? "в полночь" : "at midnight"
+        : ru ? "на восходе" : "at sunrise";
+  const tithi = localizeTithi(tithiLabel);
+  const interval = match.tithi_start && match.tithi_end ? `${tithi}: ${diagnosticDateTime(match.tithi_start, timezone)} → ${diagnosticDateTime(match.tithi_end, timezone)}` : "";
+  const sunrises = (match.days || [])
+    .map((d) => {
+      const line = `${shortDate(d.date)} ${calendarTime(d.sunrise, timezone)} — ${localizeTithi(d.tithi)} · ${localizeMasa(`${d.masa} masa`)}`;
+      return d.date === match.matched_date ? `<strong>${line}</strong>` : line;
+    })
+    .join("<br>");
+  const days = match.days || [];
+  const prev = days[0];
+  const next = days[days.length - 1];
+  const reasons = {
+    sunrise: ru ? `На восходе этого дня стоит ${tithi} — праздник ставится на этот день.` : `${tithi} stands at this day's sunrise, so the festival is observed today.`,
+    vriddhi_first: ru
+      ? `${tithi} стоит на двух восходах подряд (вриддхи) — праздник ставится на первый из них.`
+      : `${tithi} stands at two consecutive sunrises (vriddhi); the festival goes to the first of them.`,
+    ksaya_next_day: ru
+      ? `${tithi} не застаёт ни одного восхода (кшая): начинается после восхода ${shortDate(prev?.date)} и заканчивается до восхода этого дня. По правилу GCAL праздник переносится на следующий день — этот.`
+      : `${tithi} touches no sunrise (ksaya): it begins after the ${shortDate(prev?.date)} sunrise and ends before this day's sunrise. By the GCAL rule the festival moves to the following day — this one.`,
+    ksaya_masa_boundary: ru
+      ? `${tithi} не застаёт ни одного восхода (кшая). Обычно праздник переносится на следующий день, но ${shortDate(next?.date)} — уже ${localizeMasa(`${next?.masa} masa`)}. Поэтому праздник остаётся на день, когда ${tithi} начинается, — как в календаре Шри Чайтанья Сарасват Матха.`
+      : `${tithi} touches no sunrise (ksaya). It would normally move to the next day, but ${shortDate(next?.date)} already belongs to ${next?.masa} masa, so the festival stays on the day ${tithi} begins — as in the Sri Chaitanya Saraswat Math calendar.`,
+    noon_based: ru ? `Правило по полудню: в 12:00 этого дня стоит ${localizeTithi(match.rule_time_tithi || tithiLabel)}.` : `Noon rule: ${match.rule_time_tithi || tithiLabel} stands at 12:00 on this day.`,
+    midnight_based: ru ? `Правило по полуночи: в 00:00 этого дня стоит ${localizeTithi(match.rule_time_tithi || tithiLabel)}.` : `Midnight rule: ${match.rule_time_tithi || tithiLabel} stands at 00:00 on this day.`,
+    special: ru
+      ? "День выбран особой процедурой для этого праздника (учитывает кшаю, вриддхи и соседние дни), а не общей таблицей."
+      : "This day is chosen by the festival's own procedure (accounting for ksaya, vriddhi and neighbouring days), not by the generic table."
+  };
+  let conclusion = reasons[match.reason] || "";
+  if (match.offset_days) {
+    conclusion += ru
+      ? ` Затем праздник сдвигается на ${match.offset_days} дн. от дня совпадения (${shortDate(match.matched_date)}).`
+      : ` It is then shifted by ${match.offset_days} day(s) from the matched day (${shortDate(match.matched_date)}).`;
+  }
+  return [
+    [tr("festivalEvent"), name],
+    [tr("festivalRule"), `${localizeMasa(masaLabel)} · ${tithi} · ${timing}`],
+    [tr("festivalTithi"), interval],
+    [tr("festivalSunrises"), sunrises],
+    [tr("festivalConclusion"), conclusion]
+  ];
 }
 
 function renderShiftDiagnosticRows(event, timezone) {

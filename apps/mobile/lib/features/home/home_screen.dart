@@ -20,6 +20,7 @@ import '../../data/repositories/mobile_calendar_repository.dart';
 import '../../domain/date_utils.dart';
 import '../../domain/models/calendar_location.dart';
 import '../../domain/models/ekadashi_trace.dart';
+import '../../domain/models/event_match_trace.dart';
 import '../../domain/models/mobile_event.dart';
 import '../../domain/models/month_day.dart';
 import '../../domain/models/panchanga_day.dart';
@@ -439,8 +440,10 @@ class _HomeScreenState extends State<HomeScreen> {
               selectedLocation: selectedLocation,
               events: state.events,
             );
-            final eventMap = monthPageData?.eventMap ?? <String, List<MobileEvent>>{};
-            final panchangaMonthDays = monthPageData?.panchangaDays ?? <PanchangaDay>[];
+            final eventMap =
+                monthPageData?.eventMap ?? <String, List<MobileEvent>>{};
+            final panchangaMonthDays =
+                monthPageData?.panchangaDays ?? <PanchangaDay>[];
             final selectedPanchanga = selectedLocation == null
                 ? null
                 : _calculateDay(
@@ -594,7 +597,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                   days: panchangaMonthDays,
                                   location: selectedLocation,
                                   calculateDay: (date, location) =>
-                                      _calculateDay(date: date, location: location),
+                                      _calculateDay(
+                                        date: date,
+                                        location: location,
+                                      ),
                                   boundaryCache: _periodBoundaryCache,
                                   boundaryLoading: _periodBoundaryLoading,
                                   onBoundaryReady: () {
@@ -1144,9 +1150,10 @@ class _HomeScreenState extends State<HomeScreen> {
     if (event.eventType == 'ekadashi' || event.eventType == 'ekadashi_notice') {
       return 'ekadashi';
     }
-    if (event.eventType == 'parana' || event.eventType == 'janmashtami_parana') {
-    return 'parana';
-  }
+    if (event.eventType == 'parana' ||
+        event.eventType == 'janmashtami_parana') {
+      return 'parana';
+    }
     if (event.eventType == 'purushottama_boundary') return 'purushottama';
     if (event.eventType == 'divine_appearance') return 'divineAppearance';
     if (event.eventType == 'vaishnava_appearance') {
@@ -2867,7 +2874,8 @@ class _MasaPeriodNoticeCard extends StatelessWidget {
   bool _isBhishmaPanchakaDay(PanchangaDay day) {
     final tithi = day.tithiAtSunrise.number;
     final inDamodaraGaura =
-        day.normalMasaName == 'Damodara' && day.tithiAtSunrise.paksha == 'Gaura';
+        day.normalMasaName == 'Damodara' &&
+        day.tithiAtSunrise.paksha == 'Gaura';
     if (inDamodaraGaura && tithi >= 11 && tithi <= 15) return true;
     // Kshaya-Dvadashi edge case: Ekadashi begins after this day's own
     // sunrise (Dashami is still present here), so the Ekadashi engine
@@ -3163,18 +3171,15 @@ class _MonthCalendarCardState extends State<_MonthCalendarCard> {
                         // frame on real astronomy; a rebuild lands once
                         // the background load (kicked off by pageDataFor
                         // itself) finishes.
-                        return const Center(
-                          child: CircularProgressIndicator(),
-                        );
+                        return const Center(child: CircularProgressIndicator());
                       }
                       return GridView.builder(
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: data.days.length,
-                        gridDelegate:
-                            SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 7,
-                              childAspectRatio: aspectRatio,
-                            ),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 7,
+                          childAspectRatio: aspectRatio,
+                        ),
                         itemBuilder: (context, i) {
                           final day = data.days[i];
                           return _DayCell(
@@ -3701,7 +3706,10 @@ class _SelectedDayCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
               ],
-              if (periodNotice != null) ...[periodNotice!, const SizedBox(height: 14)],
+              if (periodNotice != null) ...[
+                periodNotice!,
+                const SizedBox(height: 14),
+              ],
               if (paranaTomorrow != null) ...[
                 _EventTile(
                   event: paranaTomorrow.event,
@@ -4749,6 +4757,11 @@ class _CalculationDetailsCard extends StatelessWidget {
     for (final event in ekadashiEvents) {
       children.addAll(_ekadashiSection(context, colors, event));
     }
+    for (final event in events.where((e) => e.matchTrace != null)) {
+      children.addAll(
+        _festivalSection(context, colors, event, event.matchTrace!),
+      );
+    }
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -4833,7 +4846,7 @@ class _CalculationDetailsCard extends StatelessWidget {
             colors,
             ekadashiLabel,
             '${_dayTime(trace.ekadashiStart!)} → ${_dayTime(trace.ekadashiEnd!)} '
-                '(${_duration(trace.ekadashiEnd!.difference(trace.ekadashiStart!))})',
+            '(${_duration(trace.ekadashiEnd!.difference(trace.ekadashiStart!))})',
           ),
         );
       }
@@ -4865,7 +4878,8 @@ class _CalculationDetailsCard extends StatelessWidget {
             colors,
             trace,
             day,
-            isCandidate: day.date == event.candidateDate && day.date != fastDate,
+            isCandidate:
+                day.date == event.candidateDate && day.date != fastDate,
             isFast: day.date == fastDate,
             isParana: day.date == paranaDate,
           ),
@@ -4881,7 +4895,9 @@ class _CalculationDetailsCard extends StatelessWidget {
         colors,
         isRu ? 'Правило' : 'Rule',
         ruleLabel.isEmpty
-            ? (isRu ? 'обычная Экадаши, без переноса' : 'ordinary Ekadashi, no shift')
+            ? (isRu
+                  ? 'обычная Экадаши, без переноса'
+                  : 'ordinary Ekadashi, no shift')
             : ruleLabel,
       ),
     );
@@ -4896,13 +4912,15 @@ class _CalculationDetailsCard extends StatelessWidget {
             fastDate: fastDate,
           );
     if (explanation.isNotEmpty) {
-      widgets.add(
-        _row(colors, isRu ? 'Почему' : 'Why', explanation),
-      );
+      widgets.add(_row(colors, isRu ? 'Почему' : 'Why', explanation));
     }
     if (fastDate != null) {
       widgets.add(
-        _row(colors, isRu ? 'Пост' : 'Fast', _dayLabel(fastDate, withYear: true)),
+        _row(
+          colors,
+          isRu ? 'Пост' : 'Fast',
+          _dayLabel(fastDate, withYear: true),
+        ),
       );
     }
 
@@ -5040,7 +5058,10 @@ class _CalculationDetailsCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             _dayVerdict(trace, day),
-            style: TextStyle(color: colors.mutedText, fontStyle: FontStyle.italic),
+            style: TextStyle(
+              color: colors.mutedText,
+              fontStyle: FontStyle.italic,
+            ),
           ),
         ],
       ),
@@ -5170,7 +5191,7 @@ class _CalculationDetailsCard extends StatelessWidget {
                 'началась позже, в тот же день. По конвенции SCS Math в таком '
                 'случае пост соблюдается в этот более ранний день — $d1.'
           : 'Ekadashi lasted from $start to $end. Dvadashi '
-                    '(${_dayTime(dvStart)} → ${_dayTime(dvEnd)}) '
+                '(${_dayTime(dvStart)} → ${_dayTime(dvEnd)}) '
                 'did not touch any sunrise, so Ekadashi, Dvadashi and Trayodashi '
                 'meet within one solar day: Trisprsa. '
                 'At sunrise on $d1 (${at(fastDay.sunrise)}) it was still Dashami, '
@@ -5178,6 +5199,171 @@ class _CalculationDetailsCard extends StatelessWidget {
                 'fast is then observed on that earlier day, $d1.';
     }
     return '';
+  }
+
+  // ---- festival (rule-matched event) explanation ----
+
+  static const _masaRu = {
+    'Vishnu': 'Вишну',
+    'Madhusudan': 'Мадхусудан',
+    'Trivikrama': 'Тривикрама',
+    'Vamana': 'Вамана',
+    'Sridhara': 'Шридхара',
+    'Hrishikesha': 'Хришикеша',
+    'Padmanabha': 'Падманабха',
+    'Damodara': 'Дамодара',
+    'Keshava': 'Кешава',
+    'Narayana': 'Нараяна',
+    'Madhava': 'Мадхава',
+    'Govinda': 'Говинда',
+  };
+
+  String _masaName(String value) =>
+      '${isRu ? (_masaRu[value] ?? value) : value} ${isRu ? 'маса' : 'masa'}';
+
+  /// Mirrors js/app.js `festivalMatchRows`: why a rule-matched festival
+  /// sits on this day, from the matcher's own decision ([trace.reason]).
+  List<Widget> _festivalSection(
+    BuildContext context,
+    VCalendarColors colors,
+    MobileEvent event,
+    EventMatchTrace trace,
+  ) {
+    final widgets = <Widget>[
+      const Divider(height: 24),
+      Text(
+        event.name,
+        style: Theme.of(
+          context,
+        ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+      ),
+      const SizedBox(height: 6),
+    ];
+    String shortDay(String? iso) => iso == null ? '' : _dayLabel(iso);
+
+    if (trace.reason == 'anchor') {
+      final offset = trace.offsetDays;
+      final n = offset.abs();
+      final ruDays = n % 10 == 1 && n % 100 != 11
+          ? 'день'
+          : [2, 3, 4].contains(n % 10) && ![12, 13, 14].contains(n % 100)
+          ? 'дня'
+          : 'дней';
+      final offsetText = offset == 0
+          ? (isRu ? 'в тот же день' : 'on the same day')
+          : '${offset > 0 ? '+' : '−'}$n ${isRu ? ruDays : (n == 1 ? 'day' : 'days')}';
+      widgets.add(
+        _row(
+          colors,
+          isRu ? 'Почему этот день' : 'Why this day',
+          isRu
+              ? 'Дата считается от события «${trace.anchorEventName ?? ''}» (${shortDay(trace.anchorDate)}): $offsetText.'
+              : 'Dated from “${trace.anchorEventName ?? ''}” (${shortDay(trace.anchorDate)}): $offsetText.',
+        ),
+      );
+      return widgets;
+    }
+
+    final target = trace.targetTithiNumber;
+    final tithi = target != null ? _tithiNameByNumber(target) : event.tithi;
+    final masaLabel = event.gaudiyaMasa != null
+        ? _masaName(event.gaudiyaMasa!)
+        : event.masa;
+    final timing = event.timingRule == 'noon_based'
+        ? (isRu ? 'в полдень' : 'at noon')
+        : event.timingRule == 'midnight_based'
+        ? (isRu ? 'в полночь' : 'at midnight')
+        : (isRu ? 'на восходе' : 'at sunrise');
+    widgets.add(
+      _row(
+        colors,
+        isRu ? 'Правило даты' : 'Date rule',
+        '$masaLabel · $tithi · $timing',
+      ),
+    );
+    if (trace.tithiStart != null && trace.tithiEnd != null) {
+      widgets.add(
+        _row(
+          colors,
+          isRu ? 'Титхи правила' : 'Tithi of the rule',
+          '$tithi: ${_dayTime(trace.tithiStart!)} → ${_dayTime(trace.tithiEnd!)}',
+        ),
+      );
+    }
+    if (trace.days.isNotEmpty) {
+      widgets.add(
+        Padding(
+          padding: const EdgeInsets.only(top: 2, bottom: 4),
+          child: Text(
+            isRu ? 'Титхи на восходах:' : 'Tithi at sunrise:',
+            style: TextStyle(
+              color: colors.mutedText,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      );
+      for (final d in trace.days) {
+        final isMatched = d.date == trace.matchedDate;
+        widgets.add(
+          Padding(
+            padding: const EdgeInsets.only(left: 8, bottom: 2),
+            child: Text(
+              '${_dayLabel(d.date)} ${const PanchangaFormatter().time(d.sunrise, timezone)} — ${_tithiName(d.tithi)} · ${_masaName(d.masa)}',
+              style: isMatched
+                  ? const TextStyle(fontWeight: FontWeight.w700)
+                  : null,
+            ),
+          ),
+        );
+      }
+    }
+
+    final prev = trace.days.isNotEmpty ? trace.days.first : null;
+    final next = trace.days.isNotEmpty ? trace.days.last : null;
+    final ruleTimeTithi = trace.ruleTimeTithi != null
+        ? _tithiName(trace.ruleTimeTithi!)
+        : tithi;
+    var conclusion = switch (trace.reason) {
+      'sunrise' =>
+        isRu
+            ? 'На восходе этого дня стоит $tithi — праздник ставится на этот день.'
+            : '$tithi stands at this day\'s sunrise, so the festival is observed today.',
+      'vriddhi_first' =>
+        isRu
+            ? '$tithi стоит на двух восходах подряд (вриддхи) — праздник ставится на первый из них.'
+            : '$tithi stands at two consecutive sunrises (vriddhi); the festival goes to the first of them.',
+      'ksaya_next_day' =>
+        isRu
+            ? '$tithi не застаёт ни одного восхода (кшая): начинается после восхода ${shortDay(prev?.date)} и заканчивается до восхода этого дня. По правилу GCAL праздник переносится на следующий день — этот.'
+            : '$tithi touches no sunrise (ksaya): it begins after the ${shortDay(prev?.date)} sunrise and ends before this day\'s sunrise. By the GCAL rule the festival moves to the following day — this one.',
+      'ksaya_masa_boundary' =>
+        isRu
+            ? '$tithi не застаёт ни одного восхода (кшая). Обычно праздник переносится на следующий день, но ${shortDay(next?.date)} — уже ${next == null ? '' : _masaName(next.masa)}. Поэтому праздник остаётся на день, когда $tithi начинается, — как в календаре Шри Чайтанья Сарасват Матха.'
+            : '$tithi touches no sunrise (ksaya). It would normally move to the next day, but ${shortDay(next?.date)} already belongs to ${next == null ? '' : _masaName(next.masa)}, so the festival stays on the day $tithi begins — as in the Sri Chaitanya Saraswat Math calendar.',
+      'noon_based' =>
+        isRu
+            ? 'Правило по полудню: в 12:00 этого дня стоит $ruleTimeTithi.'
+            : 'Noon rule: $ruleTimeTithi stands at 12:00 on this day.',
+      'midnight_based' =>
+        isRu
+            ? 'Правило по полуночи: в 00:00 этого дня стоит $ruleTimeTithi.'
+            : 'Midnight rule: $ruleTimeTithi stands at 00:00 on this day.',
+      'special' =>
+        isRu
+            ? 'День выбран особой процедурой для этого праздника (учитывает кшаю, вриддхи и соседние дни), а не общей таблицей.'
+            : 'This day is chosen by the festival\'s own procedure (accounting for ksaya, vriddhi and neighbouring days), not by the generic table.',
+      _ => '',
+    };
+    if (trace.offsetDays != 0) {
+      conclusion += isRu
+          ? ' Затем праздник сдвигается на ${trace.offsetDays} дн. от дня совпадения (${shortDay(trace.matchedDate)}).'
+          : ' It is then shifted by ${trace.offsetDays} day(s) from the matched day (${shortDay(trace.matchedDate)}).';
+    }
+    widgets.add(
+      _row(colors, isRu ? 'Почему этот день' : 'Why this day', conclusion),
+    );
+    return widgets;
   }
 
   String _tithiName(TithiInfo tithi) =>

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'ekadashi_trace.dart';
+import 'event_match_trace.dart';
 
 class MobileEvent {
   const MobileEvent({
@@ -35,6 +36,7 @@ class MobileEvent {
     this.paranaPratahEnd,
     this.paranaDvadashiStart,
     this.ekadashiTrace,
+    this.matchTrace,
   });
 
   final String id;
@@ -82,6 +84,48 @@ class MobileEvent {
   final DateTime? paranaPratahEnd;
   final DateTime? paranaDvadashiStart;
   final EkadashiTrace? ekadashiTrace;
+
+  /// Why a rule-matched festival sits on its day (set by
+  /// `CalendarEventEngine.attachEvents`; null for Ekadashi entries and for
+  /// records read from SQLite).
+  final EventMatchTrace? matchTrace;
+
+  MobileEvent withMatchTrace(EventMatchTrace trace) {
+    return MobileEvent(
+      id: id,
+      category: category,
+      eventType: eventType,
+      masa: masa,
+      masaType: masaType,
+      paksha: paksha,
+      tithi: tithi,
+      naksatra: naksatra,
+      timingRule: timingRule,
+      gaudiyaMasa: gaudiyaMasa,
+      anchorEventId: anchorEventId,
+      observanceOffsetDays: observanceOffsetDays,
+      disabled: disabled,
+      allowInAdhika: allowInAdhika,
+      priority: priority,
+      name: name,
+      shortDescription: shortDescription,
+      fullDescription: fullDescription,
+      classification: classification,
+      fastDayType: fastDayType,
+      candidateDate: candidateDate,
+      candidateNoFastReason: candidateNoFastReason,
+      paranaType: paranaType,
+      paranaStart: paranaStart,
+      paranaPreferredEnd: paranaPreferredEnd,
+      paranaOneFifthEnd: paranaOneFifthEnd,
+      paranaHariVasaraEnd: paranaHariVasaraEnd,
+      paranaDvadashiEnd: paranaDvadashiEnd,
+      paranaPratahEnd: paranaPratahEnd,
+      paranaDvadashiStart: paranaDvadashiStart,
+      ekadashiTrace: ekadashiTrace,
+      matchTrace: trace,
+    );
+  }
 
   factory MobileEvent.fromMap(Map<String, Object?> map) {
     final raw = _decodeRawJson(map['raw_json'] as String?);

@@ -37,6 +37,9 @@ const _tithiShortNumbers = <String, int>{
 /// Requires [EventMatcher.classifyRange]'s day list to include the same
 /// padding neighbors js/calendar-engine.js's day-range builders use (D-1/D+1
 /// access), since several rules read `previousDay`/`nextDay`.
+/// Sentinel: the generic table decided against this day.
+const _noMatch = '-';
+
 class EventMatcher {
   EventMatcher({required PanchangaCalculator calculator})
     : _calculator = calculator,
@@ -59,21 +62,46 @@ class EventMatcher {
     PanchangaDay? previousDay,
     Map<String, EkadashiFast>? ekadashiFastsByDate,
   }) {
-    return events
-        .where(
-          (event) => _matches(
-            day,
-            event,
-            timezone,
-            nextDay,
-            previousDay,
-            ekadashiFastsByDate,
-          ),
-        )
-        .toList(growable: false);
+    return matchEventsWithReasonsForDay(
+      day: day,
+      events: events,
+      timezone: timezone,
+      nextDay: nextDay,
+      previousDay: previousDay,
+      ekadashiFastsByDate: ekadashiFastsByDate,
+    ).map((m) => m.event).toList(growable: false);
   }
 
-  bool _matches(
+  /// Mirrors js/event-matcher.js `matchEventsWithReasonsForDay`.
+  List<({MobileEvent event, String reason})> matchEventsWithReasonsForDay({
+    required PanchangaDay day,
+    required List<MobileEvent> events,
+    required String timezone,
+    PanchangaDay? nextDay,
+    PanchangaDay? previousDay,
+    Map<String, EkadashiFast>? ekadashiFastsByDate,
+  }) {
+    final matches = <({MobileEvent event, String reason})>[];
+    for (final event in events) {
+      final reason = matchReason(
+        day,
+        event,
+        timezone,
+        nextDay,
+        previousDay,
+        ekadashiFastsByDate,
+      );
+      if (reason != null) matches.add((event: event, reason: reason));
+    }
+    return matches;
+  }
+
+  /// Why [event] lands on [day] - mirrors js/event-matcher.js
+  /// `eventMatchReason`: `special`, `sunrise`, `vriddhi_first`,
+  /// `ksaya_next_day`, `ksaya_masa_boundary`, `noon_based`/`midnight_based`,
+  /// or null when it doesn't match. The single source for both matching and
+  /// the calculation-details explanation.
+  String? matchReason(
     PanchangaDay day,
     MobileEvent event,
     String timezone,
@@ -81,10 +109,10 @@ class EventMatcher {
     PanchangaDay? previousDay,
     Map<String, EkadashiFast>? ekadashiFastsByDate,
   ) {
-    if (event.disabled) return false;
-    if (event.anchorEventId != null) return false;
-    if (event.masa.isEmpty && (event.gaudiyaMasa == null)) return false;
-    if (event.paksha.isEmpty || event.tithi.isEmpty) return false;
+    if (event.disabled) return null;
+    if (event.anchorEventId != null) return null;
+    if (event.masa.isEmpty && (event.gaudiyaMasa == null)) return null;
+    if (event.paksha.isEmpty || event.tithi.isEmpty) return null;
 
     final special = _matchSpecialEvent(
       day,
@@ -94,10 +122,10 @@ class EventMatcher {
       previousDay,
       ekadashiFastsByDate,
     );
-    if (special != null) return special;
+    if (special != null) return special ? 'special' : null;
 
-    if (!_masaMatches(day, event)) return false;
-    if (day.masaType == 'adhika' && !event.allowInAdhika) return false;
+    if (!_masaMatches(day, event)) return null;
+    if (day.masaType == 'adhika' && !event.allowInAdhika) return null;
 
     final genericGcal = _matchGenericGcalTithiEvent(
       day,
@@ -105,16 +133,41 @@ class EventMatcher {
       nextDay,
       previousDay,
     );
-    if (genericGcal != null) return genericGcal;
+    if (genericGcal != null) {
+      return genericGcal == _noMatch ? null : genericGcal;
+    }
 
     final ruleTithi = _tithiAtRuleTime(day, event, timezone);
-    return _tithiMatches(ruleTithi, event);
+    if (!_tithiMatches(ruleTithi, event)) return null;
+    return event.timingRule == 'noon_based' ||
+            event.timingRule == 'midnight_based'
+        ? event.timingRule
+        : 'sunrise';
   }
+
+  /// Tithi at the event's rule time (noon/midnight/sunrise) - public for the
+  /// calculation-details trace.
+  TithiInfo tithiAtRuleTime(
+    PanchangaDay day,
+    MobileEvent event,
+    String timezone,
+  ) {
+    if (event.timingRule == 'noon_based' ||
+        event.timingRule == 'midnight_based') {
+      final hour = event.timingRule == 'noon_based' ? 12 : 0;
+      return _calculator.tithiInfo(_zonedDateToUtc(day.date, hour, timezone));
+    }
+    return day.tithiAtSunrise;
+  }
+
+  int? targetTithiNumber(MobileEvent event) => _targetTithiNumber(event);
 
   // ---- masa / tithi matching primitives ----
 
   bool _masaMatches(PanchangaDay day, MobileEvent event) {
-    if (event.gaudiyaMasa != null) return day.normalMasaName == event.gaudiyaMasa;
+    if (event.gaudiyaMasa != null) {
+      return day.normalMasaName == event.gaudiyaMasa;
+    }
     return day.masa == event.masa;
   }
 
@@ -183,7 +236,7 @@ class EventMatcher {
 
   // ---- generic GCAL ksaya/vriddhi table (js/event-matcher.js:194-211) ----
 
-  bool? _matchGenericGcalTithiEvent(
+  String? _matchGenericGcalTithiEvent(
     PanchangaDay day,
     MobileEvent event,
     PanchangaDay? nextDay,
@@ -202,9 +255,13 @@ class EventMatcher {
     final beforeTarget = _previousTithiNumber(target);
     final afterTarget = _nextTithiNumber(target);
 
-    if (today == target && previous != target) return true;
-    if (today == target && tomorrow == target) return true;
-    if (previous == beforeTarget && today == afterTarget) return true;
+    if (today == target && previous != target) {
+      return tomorrow == target ? 'vriddhi_first' : 'sunrise';
+    }
+    if (today == target && tomorrow == target) return 'vriddhi_first';
+    if (previous == beforeTarget && today == afterTarget) {
+      return 'ksaya_next_day';
+    }
     // Mirrors js/event-matcher.js: a ksaya target whose next day already
     // belongs to the following masa (e.g. a ksaya Purnima closing a Gaudiya
     // month) would be rejected there by the masa check and vanish - keep it
@@ -212,14 +269,14 @@ class EventMatcher {
     if (today == beforeTarget &&
         tomorrow == afterTarget &&
         !_masaMatches(nextDay, event)) {
-      return true;
+      return 'ksaya_masa_boundary';
     }
     if (_isPreviousOrEarlierInPaksha(previous, target) &&
         today == target &&
         tomorrow == afterTarget) {
-      return true;
+      return 'sunrise';
     }
-    return false;
+    return _noMatch;
   }
 
   // ---- bespoke festival procedures (js/event-matcher.js:87-192) ----
@@ -348,10 +405,7 @@ class EventMatcher {
         day.normalMasaName == 'Govinda' || day.masa == event.masa;
     final todayInVishnu = day.normalMasaName == 'Vishnu';
     if (previous < 15 && today == 15 && todayInGovinda) return true;
-    if (previous < 15 &&
-        today == 16 &&
-        previousInGovinda &&
-        todayInVishnu) {
+    if (previous < 15 && today == 16 && previousInGovinda && todayInVishnu) {
       return true;
     }
     if (previous == 15 && today == 15 && previousInGovinda) return false;
@@ -390,8 +444,7 @@ class EventMatcher {
     final hasNavami =
         _search.tithiIntervalBetween(day.sunrise, nextDay.sunrise, 9) != null;
     final hasDashami =
-        _search.tithiIntervalBetween(day.sunrise, nextDay.sunrise, 10) !=
-        null;
+        _search.tithiIntervalBetween(day.sunrise, nextDay.sunrise, 10) != null;
     final nextHasEkadashiFast = _tomorrowHasEkadashiFast(
       nextDay,
       ekadashiFastsByDate,
