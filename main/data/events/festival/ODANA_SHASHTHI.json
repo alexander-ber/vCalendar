@@ -1,0 +1,39 @@
+{
+  "id": "ODANA_SHASHTHI",
+  "runtime_id": "editorial_odana_shashthi",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Odana-shashthi of Sri Jagannathdev",
+  "rules": {
+    "gaudiya_masa": "Keshava",
+    "paksha": "Gaura",
+    "tithi": "Shashthi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Odana-shashthi of Sri Jagannathdev",
+      "short_description": "Sri Jagannath begins to wear winter clothing.",
+      "full_description": "On the bright Shashthi of the month of Keshava (Margashirsha), Lord Jagannath, Baladeva and Subhadra are dressed in warm winter cloth (odana). From this day They are kept warm through the cold season."
+    },
+    {
+      "lang": "ru",
+      "name": "Одана-шаштхи Шри Джаганнатхи",
+      "short_description": "Шри Джаганнатха начинают облачать в зимние одежды.",
+      "full_description": "В светлую Шаштхи месяца Кешава (Маргаширша) Господа Джаганнатху, Баладеву и Субхадру облачают в тёплые зимние одежды (одана). С этого дня Их согревают на протяжении всего холодного сезона."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "DISAPPEARANCE_OF_SRILA_GADADHAR_PANDIT",
+  "runtime_id": "editorial_disappearance_of_srila_gadadhar_pandit",
+  "type": "vaishnava_disappearance",
+  "category": "vaishnava_disappearance",
+  "scope": "tithi_rule",
+  "subject": "Disappearance of Srila Gadadhar Pandit Goswami",
+  "rules": {
+    "gaudiya_masa": "Vamana",
+    "paksha": "Krishna",
+    "tithi": "Amavasya",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Disappearance of Srila Gadadhar Pandit Goswami",
+      "short_description": "Disappearance day of Srila Gadadhar Pandit Goswami, a member of the Pancha-tattva.",
+      "full_description": "Srila Gadadhar Pandit Goswami is one of the Pancha-tattva, the embodiment of the internal potency of Sri Chaitanya Mahaprabhu, and Mahaprabhu's constant companion from childhood. In Puri he served the deity of Sri Tota Gopinath, where he remained until his disappearance."
+    },
+    {
+      "lang": "ru",
+      "name": "Уход Шрилы Гададхары Пандита Госвами",
+      "short_description": "День ухода Шрилы Гададхары Пандита Госвами, одного из Панча-таттвы.",
+      "full_description": "Шрила Гададхара Пандит Госвами — один из Панча-таттвы, олицетворение внутренней энергии Шри Чайтаньи Махапрабху и Его неразлучный спутник с детства. В Пури он служил Божеству Шри Тота-Гопинатхи и оставался там до своего ухода."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

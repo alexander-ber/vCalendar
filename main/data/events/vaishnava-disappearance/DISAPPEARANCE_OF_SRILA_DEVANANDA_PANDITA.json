@@ -1,0 +1,39 @@
+{
+  "id": "DISAPPEARANCE_OF_SRILA_DEVANANDA_PANDITA",
+  "runtime_id": "editorial_disappearance_of_srila_devananda_pandita",
+  "type": "vaishnava_disappearance",
+  "category": "vaishnava_disappearance",
+  "scope": "tithi_rule",
+  "subject": "Disappearance of Srila Devananda Pandit",
+  "rules": {
+    "gaudiya_masa": "Narayana",
+    "paksha": "Krishna",
+    "tithi": "Ekadashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Disappearance of Srila Devananda Pandit",
+      "short_description": "Disappearance day of Srila Devananda Pandit.",
+      "full_description": "Srila Devananda Pandit was a reciter of Srimad-Bhagavatam in Navadvip. After offending Srivas Thakur he received the mercy of Sri Chaitanya Mahaprabhu through Vakreshvar Pandit, and Mahaprabhu instructed him on the true meaning of the Bhagavatam."
+    },
+    {
+      "lang": "ru",
+      "name": "Уход Шрилы Девананды Пандита",
+      "short_description": "День ухода Шрилы Девананды Пандита.",
+      "full_description": "Шрила Девананда Пандит читал «Шримад-Бхагаватам» в Навадвипе. Совершив оскорбление Шривасы Тхакура, он затем по милости Вакрешвары Пандита получил милость Шри Чайтаньи Махапрабху, и Махапрабху наставил его в истинном смысле «Бхагаватам»."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

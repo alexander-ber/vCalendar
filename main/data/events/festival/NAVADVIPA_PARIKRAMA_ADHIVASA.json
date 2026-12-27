@@ -1,0 +1,41 @@
+{
+  "id": "NAVADVIPA_PARIKRAMA_ADHIVASA",
+  "runtime_id": "editorial_navadvipa_parikrama_adhivasa",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Adhivasa of Sri Navadvip Dham Parikrama",
+  "rules": {
+    "gaudiya_masa": "Govinda",
+    "paksha": "Gaura",
+    "tithi": "Navami",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Adhivasa of Sri Navadvip Dham Parikrama",
+      "short_description": "Eve of the annual Sri Navadvip Dham Parikrama.",
+      "full_description": "Adhivasa (inaugural eve) of the annual Sri Navadvip Dham Parikrama, held in the days before Sri Gaura Purnima. Pilgrims gather to circumambulate the nine islands of Navadvip, the land of Sri Chaitanya Mahaprabhu's pastimes, culminating in the festival of His appearance."
+    },
+    {
+      "lang": "ru",
+      "name": "Адхиваса Шри Навадвипа-дхама парикрамы",
+      "short_description": "Канун ежегодной Шри Навадвипа-дхама парикрамы.",
+      "full_description": "Адхиваса (торжественный канун) ежегодной Шри Навадвипа-дхама парикрамы, которая проходит в дни перед Шри Гаура-пурнимой. Паломники собираются, чтобы обойти девять островов Навадвипы — места игр Шри Чайтаньи Махапрабху. Парикрама завершается праздником Его явления."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar.",
+  "anchor_event_id": "gaura_purnima",
+  "observance_offset_days": -6
+}

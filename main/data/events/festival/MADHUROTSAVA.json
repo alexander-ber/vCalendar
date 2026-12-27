@@ -1,0 +1,39 @@
+{
+  "id": "MADHUROTSAVA",
+  "runtime_id": "editorial_madhurotsava",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Madhurotsava of Sri Krishna",
+  "rules": {
+    "gaudiya_masa": "Madhava",
+    "paksha": "Gaura",
+    "tithi": "Purnima",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Madhurotsava of Sri Krishna",
+      "short_description": "Festival of Sri Krishna's sweetness on the full moon of Magha.",
+      "full_description": "On the full moon of the month of Madhava (Magha) the calendar of Sri Chaitanya Saraswat Math lists the Madhurotsava of Sri Krishna, a festival glorifying the Lord's sweetness. The appearance of Srila Narottam Das Thakur is observed on the same day."
+    },
+    {
+      "lang": "ru",
+      "name": "Мадхуротсава Шри Кришны",
+      "short_description": "Праздник сладости Шри Кришны в полнолуние Магхи.",
+      "full_description": "В полнолуние месяца Мадхава (Магха) календарь Шри Чайтанья Сарасват Матха отмечает Мадхуротсаву Шри Кришны — праздник, прославляющий сладость Господа. В тот же день отмечается явление Шрилы Нароттамы Даса Тхакура."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

@@ -14,7 +14,6 @@
   },
   "priority": "medium",
   "source_status": "matched_by_name_type_tithi_observed_next_day_in_sources",
-  "observance_offset_days": 1,
   "sources": [
     {
       "type": "description",

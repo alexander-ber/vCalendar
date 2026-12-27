@@ -1,0 +1,39 @@
+{
+  "id": "DISAPPEARANCE_OF_SRILA_KRISHNADAS_BABAJI_MAHARAJ",
+  "runtime_id": "editorial_disappearance_of_srila_krishnadas_babaji_maharaj",
+  "type": "vaishnava_disappearance",
+  "category": "vaishnava_disappearance",
+  "scope": "tithi_rule",
+  "subject": "Disappearance of Srila Krishnadas Babaji Maharaj",
+  "rules": {
+    "gaudiya_masa": "Madhusudan",
+    "paksha": "Krishna",
+    "tithi": "Panchami",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Disappearance of Srila Krishnadas Babaji Maharaj",
+      "short_description": "Disappearance day of Srila Krishnadas Babaji Maharaj.",
+      "full_description": "Srila Krishnadas Babaji Maharaj was a Gaudiya Vaishnava renowned for his heartfelt kirtan. His disappearance day is honoured in the calendar of Sri Chaitanya Saraswat Math."
+    },
+    {
+      "lang": "ru",
+      "name": "Уход Шрилы Кришнадаса Бабаджи Махараджа",
+      "short_description": "День ухода Шрилы Кришнадаса Бабаджи Махараджа.",
+      "full_description": "Шрила Кришнадас Бабаджи Махарадж — гаудия-вайшнав, прославившийся проникновенным киртаном. День его ухода отмечается в календаре Шри Чайтанья Сарасват Матха."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

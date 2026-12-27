@@ -1,0 +1,39 @@
+{
+  "id": "MAHAPRABHU_ARRIVAL_AT_VARAHANAGAR",
+  "runtime_id": "editorial_mahaprabhu_arrival_at_varahanagar",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Sri Mahaprabhu's arrival at Varahanagar",
+  "rules": {
+    "gaudiya_masa": "Vishnu",
+    "paksha": "Krishna",
+    "tithi": "Dvadashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Sri Mahaprabhu's arrival at Varahanagar",
+      "short_description": "Festival of Sri Chaitanya Mahaprabhu's auspicious arrival at Varahanagar.",
+      "full_description": "Commemorates Sri Chaitanya Mahaprabhu's visit to Varahanagar on the bank of the Ganga. There He heard Srimad-Bhagavatam recited by Sri Raghunatha Bhagavatacharya and, pleased with his devotion, blessed him. Sri Chaitanya Saraswat Math observes the day as a vijaya-mahotsava, a festival of the Lord's auspicious arrival."
+    },
+    {
+      "lang": "ru",
+      "name": "Прибытие Шри Махапрабху в Вараханагар",
+      "short_description": "Праздник благоприятного прибытия Шри Чайтаньи Махапрабху в Вараханагар.",
+      "full_description": "В этот день вспоминают посещение Шри Чайтаньей Махапрабху Вараханагара на берегу Ганги. Там Он слушал «Шримад-Бхагаватам» в чтении Шри Рагхунатхи Бхагаватачарьи и, довольный его преданностью, благословил его. Шри Чайтанья Сарасват Матх отмечает этот день как виджая-махотсаву — праздник благоприятного прибытия Господа."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

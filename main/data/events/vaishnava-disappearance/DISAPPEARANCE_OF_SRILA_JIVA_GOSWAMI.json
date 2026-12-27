@@ -1,0 +1,39 @@
+{
+  "id": "DISAPPEARANCE_OF_SRILA_JIVA_GOSWAMI",
+  "runtime_id": "editorial_disappearance_of_srila_jiva_goswami",
+  "type": "vaishnava_disappearance",
+  "category": "vaishnava_disappearance",
+  "scope": "tithi_rule",
+  "subject": "Disappearance of Srila Jiva Goswami Prabhu",
+  "rules": {
+    "gaudiya_masa": "Narayana",
+    "paksha": "Gaura",
+    "tithi": "Tritiya",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Disappearance of Srila Jiva Goswami Prabhu",
+      "short_description": "Disappearance day of Srila Jiva Goswami Prabhu, one of the six Goswamis of Vrindavan.",
+      "full_description": "Srila Jiva Goswami, the nephew and disciple of Srila Rupa and Sanatan Goswami, is one of the six Goswamis of Vrindavan and the greatest philosopher of the Gaudiya Vaishnava line. He wrote the Sat-sandarbhas and many other works, established the worship of Sri Sri Radha-Damodar in Vrindavan and guided Srinivas Acharya, Narottam Das Thakur and Shyamananda Prabhu."
+    },
+    {
+      "lang": "ru",
+      "name": "Уход Шрилы Дживы Госвами Прабху",
+      "short_description": "День ухода Шрилы Дживы Госвами Прабху, одного из шести Госвами Вриндавана.",
+      "full_description": "Шрила Джива Госвами, племянник и ученик Шрилы Рупы и Санатаны Госвами, — один из шести Госвами Вриндавана и величайший философ гаудия-вайшнавской линии. Он написал «Шат-сандарбхи» и множество других трудов, установил поклонение Шри Шри Радха-Дамодаре во Вриндаване и наставлял Шринивасу Ачарью, Нароттаму Даса Тхакура и Шьямананду Прабху."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

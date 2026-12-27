@@ -205,6 +205,15 @@ class EventMatcher {
     if (today == target && previous != target) return true;
     if (today == target && tomorrow == target) return true;
     if (previous == beforeTarget && today == afterTarget) return true;
+    // Mirrors js/event-matcher.js: a ksaya target whose next day already
+    // belongs to the following masa (e.g. a ksaya Purnima closing a Gaudiya
+    // month) would be rejected there by the masa check and vanish - keep it
+    // on the day the tithi begins instead, as the SCS Math calendar does.
+    if (today == beforeTarget &&
+        tomorrow == afterTarget &&
+        !_masaMatches(nextDay, event)) {
+      return true;
+    }
     if (_isPreviousOrEarlierInPaksha(previous, target) &&
         today == target &&
         tomorrow == afterTarget) {

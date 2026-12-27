@@ -206,6 +206,12 @@ function matchGenericGcalTithiEvent(day, event, nextDay, previousDay) {
   if (today === target && previous !== target) return true;
   if (today === target && tomorrow === target) return true;
   if (previous === beforeTarget && today === afterTarget) return true;
+  // A ksaya target normally moves to the next day (line above), but when
+  // that next day already belongs to the following masa (e.g. a ksaya
+  // Purnima closing a Gaudiya month) the masa check rejects it there and the
+  // event would vanish. Keep it on the day the tithi begins instead - the
+  // way Sri Chaitanya Saraswat Math's calendar lists such days.
+  if (today === beforeTarget && tomorrow === afterTarget && !masaMatches(nextDay, event)) return true;
   if (isPreviousOrEarlierInPaksha(previous, target) && today === target && tomorrow === afterTarget) return true;
   return false;
 }

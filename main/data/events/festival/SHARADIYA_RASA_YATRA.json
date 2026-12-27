@@ -1,0 +1,39 @@
+{
+  "id": "SHARADIYA_RASA_YATRA",
+  "runtime_id": "editorial_sharadiya_rasa_yatra",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Sharadiya Rasa-yatra of Sri Krishna",
+  "rules": {
+    "gaudiya_masa": "Padmanabha",
+    "paksha": "Gaura",
+    "tithi": "Purnima",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Sharadiya Rasa-yatra of Sri Krishna",
+      "short_description": "The autumn full moon of Sri Krishna's rasa dance.",
+      "full_description": "On the autumn full moon Sri Krishna called the gopis of Vrindavan with His flute and performed the rasa dance with them, as described in the five chapters of the tenth canto of Srimad-Bhagavatam known as the Rasa-panchadhyayi. On this day those chapters are read and Their Lordships are worshipped with special festivity."
+    },
+    {
+      "lang": "ru",
+      "name": "Шарадия Раса-ятра Шри Кришны",
+      "short_description": "Осенняя полная луна раса-танца Шри Кришны.",
+      "full_description": "Осенней полной луной Шри Кришна призвал звуками флейты гопи Вриндавана и исполнил с ними раса-танец. Это описано в пяти главах десятой песни «Шримад-Бхагаватам», известных как «Раса-панчадхьяи». В этот день читают эти главы и проводят особое праздничное поклонение."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}
