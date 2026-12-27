@@ -1,0 +1,39 @@
+{
+  "id": "APPEARANCE_OF_SRILA_VIRACHANDRA_PRABHU",
+  "runtime_id": "editorial_appearance_of_srila_virachandra_prabhu",
+  "type": "vaishnava_appearance",
+  "category": "vaishnava_appearance",
+  "scope": "tithi_rule",
+  "subject": "Appearance of Srila Virachandra Prabhu",
+  "rules": {
+    "gaudiya_masa": "Damodara",
+    "paksha": "Krishna",
+    "tithi": "Navami",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Appearance of Srila Virachandra Prabhu",
+      "short_description": "Appearance day of Srila Virachandra Prabhu, the son of Sri Nityananda Prabhu.",
+      "full_description": "Srila Virachandra (Virabhadra) Prabhu was the son of Sri Nityananda Prabhu and Sri Vasudha Devi and a disciple of Sri Jahnava Devi. He was a powerful preacher of the Gaudiya Vaishnava teachings in Bengal."
+    },
+    {
+      "lang": "ru",
+      "name": "Явление Шрилы Вирачандры Прабху",
+      "short_description": "День явления Шрилы Вирачандры Прабху, сына Шри Нитьянанды Прабху.",
+      "full_description": "Шрила Вирачандра (Вирабхадра) Прабху — сын Шри Нитьянанды Прабху и Шри Васудхи Деви, ученик Шри Джахнавы Деви. Он был могущественным проповедником гаудия-вайшнавского учения в Бенгалии."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

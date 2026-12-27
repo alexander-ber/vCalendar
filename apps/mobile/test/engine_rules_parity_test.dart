@@ -609,15 +609,46 @@ void main() {
           isTrue,
           reason: 'Punar Yatra (anchor +8 days) should land on 2026-07-24',
         );
+        expect(
+          mayapurEvents['2026-07-19']?.any((e) => e.name == 'Hera Panchami'),
+          isTrue,
+          reason: 'Hera Panchami (anchor +3 days, as in the SCS Math calendar) should land on 2026-07-19',
+        );
 
-        // Maalot, late Jan/early Feb 2026: two events sharing the same
-        // Madhava/Gaura/Trayodashi tithi rule but different timing_rule
-        // (noon_based vs sunrise_based) end up matching - and therefore
-        // shifting by observance_offset_days=1 - on different raw days, per
-        // the fixture: the noon_based one matches 01-30 (noon reads
-        // Trayodashi there) and shifts to display on 01-31; the
-        // sunrise_based one matches via the ksaya table on 01-31 and shifts
-        // to display on 02-01.
+        // Mayapur, Feb 2027: Madhava Purnima is ksaya (20th sunrise is
+        // Chaturdashi, 21st is Krishna Pratipat in Govinda masa). The generic
+        // ksaya move to the 21st would cross into the next masa and drop the
+        // events, so they stay on the 20th, when Purnima begins (web: same).
+        final mayapurFebDays = _buildDayRange(
+          calculator: calculator,
+          location: mayapur,
+          start: DateTime.utc(2027, 2, 10),
+          end: DateTime.utc(2027, 3, 1),
+        );
+        final mayapurFebEvents = engine.attachEvents(
+          days: mayapurFebDays,
+          location: mayapur,
+          eventRules: eventRules,
+          isRu: false,
+        );
+        for (final name in const [
+          'Madhurotsava of Sri Krishna',
+          'Appearance of Narottamy Dasa Tkhakura',
+        ]) {
+          expect(
+            mayapurFebEvents['2027-02-20']?.any((e) => e.name == name),
+            isTrue,
+            reason: '$name (ksaya Madhava Purnima) should land on 2027-02-20',
+          );
+        }
+
+        // Maalot, late Jan/early Feb 2026: Nityananda Trayodashi and the
+        // Ekachakra Guru-Gaura-Nityananda installation anniversary share the
+        // Madhava/Gaura/Trayodashi sunrise rule. Trayodashi is ksaya there,
+        // so both match via the ksaya table on 01-31. (Both used to carry a
+        // spurious observance_offset_days=1 from the harekrishnazp import,
+        // which put them a day after Trayodashi every year; the SCS Math
+        // calendar lists them on Trayodashi itself.)
         final maalot = _locations['maalot']!;
         final maalotDays = _buildDayRange(
           calculator: calculator,
@@ -636,14 +667,14 @@ void main() {
             (e) => e.id == 'scsmath_541_guru_gaura_nityananda_installation',
           ),
           isTrue,
-          reason: 'noon_based shifted event should display on 2026-01-31 (fixture-verified)',
+          reason: 'Ekachakra installation anniversary should display on 2026-01-31 (fixture-verified)',
         );
         expect(
-          maalotEvents['2026-02-01']?.any(
+          maalotEvents['2026-01-31']?.any(
             (e) => e.id.contains('нитьянанда_трайодаши'),
           ),
           isTrue,
-          reason: 'sunrise_based shifted event should display on 2026-02-01 (fixture-verified)',
+          reason: 'Nityananda Trayodashi should display on 2026-01-31 (fixture-verified)',
         );
 
         // Ekadashi fast/parana entries should still come through the

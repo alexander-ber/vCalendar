@@ -1,0 +1,39 @@
+{
+  "id": "DISAPPEARANCE_OF_SRILA_MAHESHA_PANDITA",
+  "runtime_id": "editorial_disappearance_of_srila_mahesha_pandita",
+  "type": "vaishnava_disappearance",
+  "category": "vaishnava_disappearance",
+  "scope": "tithi_rule",
+  "subject": "Disappearance of Srila Mahesh Pandit",
+  "rules": {
+    "gaudiya_masa": "Narayana",
+    "paksha": "Krishna",
+    "tithi": "Trayodashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Disappearance of Srila Mahesh Pandit",
+      "short_description": "Disappearance day of Srila Mahesh Pandit, one of the twelve gopalas.",
+      "full_description": "Srila Mahesh Pandit was an associate of Sri Nityananda Prabhu and one of the twelve gopalas, the cowherd friends of Krishna and Balarama who appeared in Sri Chaitanya Mahaprabhu's pastimes."
+    },
+    {
+      "lang": "ru",
+      "name": "Уход Шрилы Махеши Пандита",
+      "short_description": "День ухода Шрилы Махеши Пандита, одного из двенадцати гопал.",
+      "full_description": "Шрила Махеша Пандит — спутник Шри Нитьянанды Прабху и один из двенадцати гопал, друзей-пастушков Кришны и Баларамы, которые пришли в лилах Шри Чайтаньи Махапрабху."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

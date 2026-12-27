@@ -1,0 +1,39 @@
+{
+  "id": "DISAPPEARANCE_OF_SRILA_UDDHARANA_DATTA_THAKUR",
+  "runtime_id": "editorial_disappearance_of_srila_uddharana_datta_thakur",
+  "type": "vaishnava_disappearance",
+  "category": "vaishnava_disappearance",
+  "scope": "tithi_rule",
+  "subject": "Disappearance of Srila Uddharan Datta Thakur",
+  "rules": {
+    "gaudiya_masa": "Narayana",
+    "paksha": "Krishna",
+    "tithi": "Trayodashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Disappearance of Srila Uddharan Datta Thakur",
+      "short_description": "Disappearance day of Srila Uddharan Datta Thakur, one of the twelve gopalas.",
+      "full_description": "Srila Uddharan Datta Thakur was an intimate associate of Sri Nityananda Prabhu and one of the twelve gopalas. He accompanied Nityananda Prabhu in His preaching throughout Bengal."
+    },
+    {
+      "lang": "ru",
+      "name": "Уход Шрилы Уддхараны Датты Тхакура",
+      "short_description": "День ухода Шрилы Уддхараны Датты Тхакура, одного из двенадцати гопал.",
+      "full_description": "Шрила Уддхарана Датта Тхакур — близкий спутник Шри Нитьянанды Прабху и один из двенадцати гопал. Он сопровождал Нитьянанду Прабху в Его проповеди по всей Бенгалии."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

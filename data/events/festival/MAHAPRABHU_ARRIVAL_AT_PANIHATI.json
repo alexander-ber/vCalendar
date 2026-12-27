@@ -1,0 +1,39 @@
+{
+  "id": "MAHAPRABHU_ARRIVAL_AT_PANIHATI",
+  "runtime_id": "editorial_mahaprabhu_arrival_at_panihati",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Sri Mahaprabhu's arrival at Panihati",
+  "rules": {
+    "gaudiya_masa": "Damodara",
+    "paksha": "Krishna",
+    "tithi": "Dvadashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Sri Mahaprabhu's arrival at Panihati",
+      "short_description": "Festival of Sri Chaitanya Mahaprabhu's auspicious arrival at Sripat Panihati.",
+      "full_description": "Commemorates Sri Chaitanya Mahaprabhu's visit to Panihati on the bank of the Ganga, the home of His devotee Sri Raghava Pandit. Panihati is also the place where Sri Nityananda Prabhu later blessed Srila Raghunatha Das Goswami at the famous chida-dadhi festival."
+    },
+    {
+      "lang": "ru",
+      "name": "Прибытие Шри Махапрабху в Панихати",
+      "short_description": "Праздник благоприятного прибытия Шри Чайтаньи Махапрабху в Шрипат Панихати.",
+      "full_description": "В этот день вспоминают посещение Шри Чайтаньей Махапрабху Панихати на берегу Ганги, где жил Его преданный Шри Рагхава Пандит. В Панихати позднее Шри Нитьянанда Прабху благословил Шрилу Рагхунатху Даса Госвами на знаменитом празднике чида-дахи."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

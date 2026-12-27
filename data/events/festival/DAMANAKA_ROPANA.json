@@ -1,0 +1,39 @@
+{
+  "id": "DAMANAKA_ROPANA",
+  "runtime_id": "editorial_damanaka_ropana",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Damanaka-ropana festival of Sri Krishna",
+  "rules": {
+    "gaudiya_masa": "Vishnu",
+    "paksha": "Gaura",
+    "tithi": "Dvadashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Damanaka-ropana festival of Sri Krishna",
+      "short_description": "Offering of fragrant damanaka leaves to Lord Krishna.",
+      "full_description": "On the bright Dvadashi of the month of Vishnu (Chaitra), devotees offer fragrant damanaka leaves to Lord Krishna. The festival is described in Hari-bhakti-vilasa among the yearly observances of the Lord's worship."
+    },
+    {
+      "lang": "ru",
+      "name": "Даманака-ропана, праздник Шри Кришны",
+      "short_description": "Подношение Господу Кришне ароматных листьев даманаки.",
+      "full_description": "В светлую Двадаши месяца Вишну (Чайтра) преданные подносят Господу Кришне ароматные листья даманаки. Этот праздник описан в «Хари-бхакти-виласе» среди ежегодных праздников поклонения Господу."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

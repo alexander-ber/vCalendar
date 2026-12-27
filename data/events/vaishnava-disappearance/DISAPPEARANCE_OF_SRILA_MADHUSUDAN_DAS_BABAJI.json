@@ -1,0 +1,39 @@
+{
+  "id": "DISAPPEARANCE_OF_SRILA_MADHUSUDAN_DAS_BABAJI",
+  "runtime_id": "editorial_disappearance_of_srila_madhusudan_das_babaji",
+  "type": "vaishnava_disappearance",
+  "category": "vaishnava_disappearance",
+  "scope": "tithi_rule",
+  "subject": "Disappearance of Srila Madhusudan Das Babaji Maharaj",
+  "rules": {
+    "gaudiya_masa": "Keshava",
+    "paksha": "Gaura",
+    "tithi": "Ashtami",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Disappearance of Srila Madhusudan Das Babaji Maharaj",
+      "short_description": "Disappearance day of Srila Madhusudan Das Babaji Maharaj of Surya-kunda.",
+      "full_description": "Srila Madhusudan Das Babaji Maharaj was a renowned renunciant Vaishnava who performed bhajan at Surya-kunda in Vraja. His disappearance day is honoured in the calendar of Sri Chaitanya Saraswat Math."
+    },
+    {
+      "lang": "ru",
+      "name": "Уход Шрилы Мадхусудана Даса Бабаджи Махараджа",
+      "short_description": "День ухода Шрилы Мадхусудана Даса Бабаджи Махараджа из Сурья-кунды.",
+      "full_description": "Шрила Мадхусудан Дас Бабаджи Махарадж — известный вайшнав-отречённый, совершавший бхаджан у Сурья-кунды во Врадже. День его ухода отмечается в календаре Шри Чайтанья Сарасват Матха."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

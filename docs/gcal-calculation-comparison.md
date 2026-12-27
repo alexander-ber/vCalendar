@@ -298,7 +298,7 @@ GCAL gives special rules for:
 - Rama Navami
 - generic tithi events
 
-Our event matcher now handles generic lunar rules with the GCAL vriddhi/ksaya table, including the `tithi-1 or less -> tithi -> tithi+1` branch used when an earlier tithi was skipped. It also has dedicated first-pass rules for Govardhana Puja, Janmashtami, Ratha Yatra, Gaura Purnima and Rama Navami. For Janmashtami double-Ashtami cases the matcher checks Rohini at midnight first, then Rohini at sunrise; if both are still equivalent, the verified Panjika rule chooses the first day.
+Our event matcher now handles generic lunar rules with the GCAL vriddhi/ksaya table, including the `tithi-1 or less -> tithi -> tithi+1` branch used when an earlier tithi was skipped. One deliberate deviation from GCAL: a ksaya target normally goes to the next day, but when that next day already belongs to the following masa (e.g. a ksaya Purnima closing a Gaudiya month) the event stays on the day the tithi begins, as the Sri Chaitanya Saraswat Math calendar lists it - otherwise the masa check would drop it entirely (same rule in `apps/mobile/lib/domain/services/event_matcher.dart`). It also has dedicated first-pass rules for Govardhana Puja, Janmashtami, Ratha Yatra, Gaura Purnima and Rama Navami. For Janmashtami double-Ashtami cases the matcher checks Rohini at midnight first, then Rohini at sunrise; if both are still equivalent, the verified Panjika rule chooses the first day.
 
 ### Dependent events
 

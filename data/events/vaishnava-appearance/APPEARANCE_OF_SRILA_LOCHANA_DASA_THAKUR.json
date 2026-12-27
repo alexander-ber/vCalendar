@@ -1,0 +1,39 @@
+{
+  "id": "APPEARANCE_OF_SRILA_LOCHANA_DASA_THAKUR",
+  "runtime_id": "editorial_appearance_of_srila_lochana_dasa_thakur",
+  "type": "vaishnava_appearance",
+  "category": "vaishnava_appearance",
+  "scope": "tithi_rule",
+  "subject": "Appearance of Srila Lochan Das Thakur",
+  "rules": {
+    "gaudiya_masa": "Narayana",
+    "paksha": "Gaura",
+    "tithi": "Pratipat",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Appearance of Srila Lochan Das Thakur",
+      "short_description": "Appearance day of Srila Lochan Das Thakur, author of Sri Chaitanya-mangala.",
+      "full_description": "Srila Lochan Das Thakur, a disciple of Srila Narahari Sarakara Thakur, was born in Kogram in Bengal. He wrote Sri Chaitanya-mangala, a poetic biography of Sri Chaitanya Mahaprabhu, and many songs glorifying Sri Gauranga and Sri Nityananda that devotees still sing."
+    },
+    {
+      "lang": "ru",
+      "name": "Явление Шрилы Лочаны Даса Тхакура",
+      "short_description": "День явления Шрилы Лочаны Даса Тхакура, автора «Шри Чайтанья-мангалы».",
+      "full_description": "Шрила Лочана Дас Тхакур, ученик Шрилы Нарахари Саракары Тхакура, родился в Кограме в Бенгалии. Он написал «Шри Чайтанья-мангалу» — поэтическое жизнеописание Шри Чайтаньи Махапрабху — и множество песен во славу Шри Гауранги и Шри Нитьянанды, которые преданные поют до сих пор."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

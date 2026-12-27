@@ -1,0 +1,39 @@
+{
+  "id": "DISAPPEARANCE_OF_SRILA_SUNDARANANDA_THAKUR",
+  "runtime_id": "editorial_disappearance_of_srila_sundarananda_thakur",
+  "type": "vaishnava_disappearance",
+  "category": "vaishnava_disappearance",
+  "scope": "tithi_rule",
+  "subject": "Disappearance of Srila Sundarananda Thakur",
+  "rules": {
+    "gaudiya_masa": "Damodara",
+    "paksha": "Gaura",
+    "tithi": "Purnima",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Disappearance of Srila Sundarananda Thakur",
+      "short_description": "Disappearance day of Srila Sundarananda Thakur, one of the twelve gopalas.",
+      "full_description": "Srila Sundarananda Thakur was an associate of Sri Nityananda Prabhu and one of the twelve gopalas, the cowherd friends of Krishna and Balarama who appeared in Sri Chaitanya Mahaprabhu's pastimes. In Krishna-lila he is Sudama."
+    },
+    {
+      "lang": "ru",
+      "name": "Уход Шрилы Сундарананды Тхакура",
+      "short_description": "День ухода Шрилы Сундарананды Тхакура, одного из двенадцати гопал.",
+      "full_description": "Шрила Сундарананда Тхакур — спутник Шри Нитьянанды Прабху и один из двенадцати гопал, друзей-пастушков Кришны и Баларамы, которые пришли в лилах Шри Чайтаньи Махапрабху. В Кришна-лиле он — Судама."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

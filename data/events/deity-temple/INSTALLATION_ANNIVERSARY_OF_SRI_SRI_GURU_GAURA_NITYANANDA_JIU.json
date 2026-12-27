@@ -8,11 +8,10 @@
     "gaudiya_masa": "Madhava",
     "paksha": "Gaura",
     "tithi": "Trayodashi",
-    "timing_rule": "noon_based",
+    "timing_rule": "sunrise_based",
     "allow_in_adhika": false
   },
   "source_status": "tithi_rule_from_scsmath_541_observed_next_day_in_sources",
-  "observance_offset_days": 1,
   "sources": [],
   "translations": [
     {

@@ -1,0 +1,39 @@
+{
+  "id": "BHRATRI_DVITIYA",
+  "runtime_id": "editorial_bhratri_dvitiya",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Bhratri-dvitiya",
+  "rules": {
+    "gaudiya_masa": "Damodara",
+    "paksha": "Gaura",
+    "tithi": "Dvitiya",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Bhratri-dvitiya",
+      "short_description": "The day when brothers and sisters honour each other.",
+      "full_description": "Observed on the second day of the bright fortnight of Kartika, after Govardhana Puja. Tradition connects it with Yamuna Devi feeding her brother Yamaraja. Sisters and brothers honour one another and pray for each other's welfare."
+    },
+    {
+      "lang": "ru",
+      "name": "Бхратри-двития",
+      "short_description": "День, когда братья и сёстры чтят друг друга.",
+      "full_description": "Отмечается на второй день светлой половины месяца Картика, после Говардхана-пуджи. Предание связывает его с тем, как Ямуна-деви угощала своего брата Ямараджу. Сёстры и братья оказывают друг другу почтение и молятся о благополучии друг друга."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

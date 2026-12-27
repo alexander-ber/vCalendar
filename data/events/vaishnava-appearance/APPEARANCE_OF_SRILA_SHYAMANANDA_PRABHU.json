@@ -1,0 +1,39 @@
+{
+  "id": "APPEARANCE_OF_SRILA_SHYAMANANDA_PRABHU",
+  "runtime_id": "editorial_appearance_of_srila_shyamananda_prabhu",
+  "type": "vaishnava_appearance",
+  "category": "vaishnava_appearance",
+  "scope": "tithi_rule",
+  "subject": "Appearance of Srila Shyamananda Prabhu",
+  "rules": {
+    "gaudiya_masa": "Vishnu",
+    "paksha": "Gaura",
+    "tithi": "Purnima",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Appearance of Srila Shyamananda Prabhu",
+      "short_description": "Appearance day of Srila Shyamananda Prabhu, the great preacher of Orissa.",
+      "full_description": "Srila Shyamananda Prabhu was a disciple of Sri Hridaya Chaitanya and studied the Goswamis' books in Vrindavan under Srila Jiva Goswami together with Srinivas Acharya and Narottam Das Thakur. Later the three carried those books to Bengal, and Shyamananda Prabhu spread the teachings of Sri Chaitanya Mahaprabhu throughout Orissa."
+    },
+    {
+      "lang": "ru",
+      "name": "Явление Шрилы Шьямананды Прабху",
+      "short_description": "День явления Шрилы Шьямананды Прабху, великого проповедника Ориссы.",
+      "full_description": "Шрила Шьямананда Прабху был учеником Шри Хридаи Чайтаньи. Во Вриндаване вместе со Шринивасой Ачарьей и Нароттамой Дасом Тхакуром он изучал книги Госвами под руководством Шрилы Дживы Госвами. Позднее все трое доставили эти книги в Бенгалию, а Шьямананда Прабху распространил учение Шри Чайтаньи Махапрабху по всей Ориссе."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "APPEARANCE_OF_SRILA_JAGADISHA_PANDITA",
+  "runtime_id": "editorial_appearance_of_srila_jagadisha_pandita",
+  "type": "vaishnava_appearance",
+  "category": "vaishnava_appearance",
+  "scope": "tithi_rule",
+  "subject": "Appearance of Srila Jagadish Pandit",
+  "rules": {
+    "gaudiya_masa": "Narayana",
+    "paksha": "Gaura",
+    "tithi": "Ekadashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Appearance of Srila Jagadish Pandit",
+      "short_description": "Appearance day of Srila Jagadish Pandit, an associate of Sri Chaitanya Mahaprabhu.",
+      "full_description": "Srila Jagadish Pandit was an intimate associate of Sri Chaitanya Mahaprabhu from His childhood in Navadvip. On the Lord's instruction he brought a deity of Sri Jagannath from Puri and established His worship at Yashada in Bengal."
+    },
+    {
+      "lang": "ru",
+      "name": "Явление Шрилы Джагадиши Пандита",
+      "short_description": "День явления Шрилы Джагадиши Пандита, спутника Шри Чайтаньи Махапрабху.",
+      "full_description": "Шрила Джагадиша Пандит — близкий спутник Шри Чайтаньи Махапрабху со времён Его детства в Навадвипе. По указанию Господа он привёз из Пури Божество Шри Джаганнатхи и установил Его поклонение в Яшаде в Бенгалии."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar."
+}

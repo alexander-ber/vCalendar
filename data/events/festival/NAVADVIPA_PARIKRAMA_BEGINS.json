@@ -1,0 +1,41 @@
+{
+  "id": "NAVADVIPA_PARIKRAMA_BEGINS",
+  "runtime_id": "editorial_navadvipa_parikrama_begins",
+  "type": "festival",
+  "category": "festival",
+  "scope": "tithi_rule",
+  "subject": "Sri Navadvip Dham Parikrama begins",
+  "rules": {
+    "gaudiya_masa": "Govinda",
+    "paksha": "Gaura",
+    "tithi": "Ekadashi",
+    "timing_rule": "sunrise_based",
+    "allow_in_adhika": false
+  },
+  "priority": "medium",
+  "source_status": "tithi_rule_from_scsmath_541",
+  "sources": [
+    {
+      "type": "calendar",
+      "url": "https://scsmathinternational.com/calendar/GaudiyaCalendar_2026-2027.pdf",
+      "attribution_required": false
+    }
+  ],
+  "translations": [
+    {
+      "lang": "en",
+      "name": "Sri Navadvip Dham Parikrama begins",
+      "short_description": "Start of the circumambulation of the nine islands of Navadvip.",
+      "full_description": "The annual Sri Navadvip Dham Parikrama begins, starting with Antardvip and Simantadvip. Over the following days pilgrims visit the nine islands of Navadvip before Sri Gaura Purnima."
+    },
+    {
+      "lang": "ru",
+      "name": "Начало Шри Навадвипа-дхама парикрамы",
+      "short_description": "Начало обхода девяти островов Навадвипы.",
+      "full_description": "Начинается ежегодная Шри Навадвипа-дхама парикрама — с Антардвипы и Симантадвипы. В следующие дни паломники посещают девять островов Навадвипы перед Шри Гаура-пурнимой."
+    }
+  ],
+  "content_license_note": "Editorial summary written for vCalendar; date rule taken from the Sri Chaitanya Saraswat Math 540-541 Gaurabda calendar.",
+  "anchor_event_id": "gaura_purnima",
+  "observance_offset_days": -5
+}
