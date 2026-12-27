@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'ekadashi_trace.dart';
+
 class MobileEvent {
   const MobileEvent({
     required this.id,
@@ -31,6 +33,8 @@ class MobileEvent {
     this.paranaHariVasaraEnd,
     this.paranaDvadashiEnd,
     this.paranaPratahEnd,
+    this.paranaDvadashiStart,
+    this.ekadashiTrace,
   });
 
   final String id;
@@ -76,6 +80,8 @@ class MobileEvent {
   final DateTime? paranaHariVasaraEnd;
   final DateTime? paranaDvadashiEnd;
   final DateTime? paranaPratahEnd;
+  final DateTime? paranaDvadashiStart;
+  final EkadashiTrace? ekadashiTrace;
 
   factory MobileEvent.fromMap(Map<String, Object?> map) {
     final raw = _decodeRawJson(map['raw_json'] as String?);

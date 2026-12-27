@@ -9,6 +9,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../app/app_settings.dart';
 import '../../app/app_theme.dart';
@@ -18,6 +19,7 @@ import '../../data/remote/content_update_service.dart';
 import '../../data/repositories/mobile_calendar_repository.dart';
 import '../../domain/date_utils.dart';
 import '../../domain/models/calendar_location.dart';
+import '../../domain/models/ekadashi_trace.dart';
 import '../../domain/models/mobile_event.dart';
 import '../../domain/models/month_day.dart';
 import '../../domain/models/panchanga_day.dart';
@@ -4717,29 +4719,27 @@ class _CalculationDetailsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).extension<VCalendarColors>()!;
     final formatter = const PanchangaFormatter();
-    final lines = <_JyotishLine>[
-      _JyotishLine(
-        isRu ? 'Восход' : 'Sunrise',
-        formatter.time(panchanga.sunrise, timezone),
-      ),
-      _JyotishLine(
+    final tithiSpan = panchanga.tithiStart != null && panchanga.tithiEnd != null
+        ? '${_dayTime(panchanga.tithiStart!)} → ${_dayTime(panchanga.tithiEnd!)}'
+        : null;
+    final children = <Widget>[
+      _row(
+        colors,
         isRu ? 'Арунодая' : 'Arunodaya',
         formatter.time(panchanga.arunodaya, timezone),
       ),
-      _JyotishLine(
-        isRu ? 'Титхи на восходе' : 'Tithi sunrise',
-        '${panchanga.tithiAtSunrise.name} · ${panchanga.tithiAtSunrise.angle.toStringAsFixed(2)}°',
+      _row(
+        colors,
+        isRu ? 'Восход' : 'Sunrise',
+        formatter.time(panchanga.sunrise, timezone),
       ),
-      if (panchanga.tithiStart != null)
-        _JyotishLine(
-          isRu ? 'Начало титхи' : 'Tithi starts',
-          formatter.time(panchanga.tithiStart!, timezone),
-        ),
-      if (panchanga.tithiEnd != null)
-        _JyotishLine(
-          isRu ? 'Окончание титхи' : 'Tithi ending',
-          formatter.time(panchanga.tithiEnd!, timezone),
-        ),
+      _row(
+        colors,
+        isRu ? 'Титхи на восходе' : 'Tithi at sunrise',
+        '${_tithiName(panchanga.tithiAtSunrise)} · ${panchanga.tithiAtSunrise.angle.toStringAsFixed(2)}°',
+      ),
+      if (tithiSpan != null)
+        _row(colors, isRu ? 'Это титхи длится' : 'This tithi lasts', tithiSpan),
     ];
 
     final ekadashiEvents = events.where(
@@ -4747,7 +4747,7 @@ class _CalculationDetailsCard extends StatelessWidget {
           event.eventType == 'ekadashi' || event.eventType == 'ekadashi_notice',
     );
     for (final event in ekadashiEvents) {
-      lines.addAll(_ekadashiLines(event, formatter));
+      children.addAll(_ekadashiSection(context, colors, event));
     }
 
     return DecoratedBox(
@@ -4758,121 +4758,469 @@ class _CalculationDetailsCard extends StatelessWidget {
       child: ExpansionTile(
         tilePadding: const EdgeInsets.symmetric(horizontal: 12),
         childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+        expandedAlignment: Alignment.centerLeft,
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
         title: Text(
           isRu ? 'Детали расчёта' : 'Calculation details',
           style: Theme.of(
             context,
           ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
         ),
-        children: [
-          for (final line in lines)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: '${line.label}: ',
-                      style: TextStyle(
-                        color: colors.mutedText,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    TextSpan(text: line.value),
-                  ],
-                ),
+        children: children,
+      ),
+    );
+  }
+
+  Widget _row(VCalendarColors colors, String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(
+              text: '$label: ',
+              style: TextStyle(
+                color: colors.mutedText,
+                fontWeight: FontWeight.w600,
               ),
             ),
+            TextSpan(text: value),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _heading(BuildContext context, String text) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 12, bottom: 6),
+      child: Text(
+        text,
+        style: Theme.of(
+          context,
+        ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+      ),
+    );
+  }
+
+  List<Widget> _ekadashiSection(
+    BuildContext context,
+    VCalendarColors colors,
+    MobileEvent event,
+  ) {
+    final isFast = event.eventType == 'ekadashi';
+    final fastDate = isFast ? event.id.replaceFirst('ekadashi_', '') : null;
+    final trace = event.ekadashiTrace;
+    final widgets = <Widget>[
+      const Divider(height: 24),
+      Text(
+        event.name,
+        style: Theme.of(
+          context,
+        ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+      ),
+    ];
+
+    if (trace != null) {
+      final ekadashiLabel = _tithiNameByNumber(trace.targetNumber);
+      final dvadashiLabel = _tithiNameByNumber(trace.targetNumber + 1);
+      widgets.add(
+        _heading(context, isRu ? '1. Когда было титхи' : '1. Tithi intervals'),
+      );
+      if (trace.ekadashiStart != null && trace.ekadashiEnd != null) {
+        widgets.add(
+          _row(
+            colors,
+            ekadashiLabel,
+            '${_dayTime(trace.ekadashiStart!)} → ${_dayTime(trace.ekadashiEnd!)} '
+                '(${_duration(trace.ekadashiEnd!.difference(trace.ekadashiStart!))})',
+          ),
+        );
+      }
+      if (trace.dvadashiStart != null && trace.dvadashiEnd != null) {
+        widgets.add(
+          _row(
+            colors,
+            dvadashiLabel,
+            '${_dayTime(trace.dvadashiStart!)} → ${_dayTime(trace.dvadashiEnd!)}',
+          ),
+        );
+      }
+
+      widgets.add(
+        _heading(
+          context,
+          isRu
+              ? '2. Что было на арунодае и восходе'
+              : '2. Tithi at arunodaya and sunrise',
+        ),
+      );
+      final paranaDate = event.paranaStart != null && isFast
+          ? _localIsoDate(event.paranaStart!)
+          : null;
+      for (final day in trace.days) {
+        widgets.add(
+          _traceDay(
+            context,
+            colors,
+            trace,
+            day,
+            isCandidate: day.date == event.candidateDate && day.date != fastDate,
+            isFast: day.date == fastDate,
+            isParana: day.date == paranaDate,
+          ),
+        );
+      }
+    }
+
+    widgets.add(_heading(context, isRu ? '3. Вывод' : '3. Conclusion'));
+    final rule = event.classification ?? event.fastDayType ?? '';
+    final ruleLabel = _ekadashiReasonLabel(rule);
+    widgets.add(
+      _row(
+        colors,
+        isRu ? 'Правило' : 'Rule',
+        ruleLabel.isEmpty
+            ? (isRu ? 'обычная Экадаши, без переноса' : 'ordinary Ekadashi, no shift')
+            : ruleLabel,
+      ),
+    );
+    final reasoning = trace == null
+        ? ''
+        : _specificReasoning(rule, trace, event.candidateDate, fastDate);
+    final explanation = reasoning.isNotEmpty
+        ? reasoning
+        : _ekadashiExplanation(
+            rule: rule,
+            candidateDate: event.candidateDate,
+            fastDate: fastDate,
+          );
+    if (explanation.isNotEmpty) {
+      widgets.add(
+        _row(colors, isRu ? 'Почему' : 'Why', explanation),
+      );
+    }
+    if (fastDate != null) {
+      widgets.add(
+        _row(colors, isRu ? 'Пост' : 'Fast', _dayLabel(fastDate, withYear: true)),
+      );
+    }
+
+    if (isFast && event.paranaStart != null) {
+      final paranaEnd = event.paranaPreferredEnd;
+      widgets.add(
+        _row(
+          colors,
+          isRu ? 'Парана' : 'Parana',
+          paranaEnd == null
+              ? '${_dayTime(event.paranaStart!)} →'
+              : '${_dayTime(event.paranaStart!)} – ${const PanchangaFormatter().time(paranaEnd, timezone)}',
+        ),
+      );
+      widgets.add(
+        _heading(context, isRu ? 'Формула параны' : 'Parana formula'),
+      );
+      if (event.paranaType != null) {
+        widgets.add(
+          _row(
+            colors,
+            isRu ? 'Тип' : 'Type',
+            _localizeClassification(event.paranaType!),
+          ),
+        );
+      }
+      if (event.paranaDvadashiStart != null) {
+        widgets.add(
+          _row(
+            colors,
+            isRu ? 'Начало Двадаши' : 'Dvadashi starts',
+            _dayTime(event.paranaDvadashiStart!),
+          ),
+        );
+      }
+      if (event.paranaDvadashiEnd != null) {
+        widgets.add(
+          _row(
+            colors,
+            isRu ? 'Окончание Двадаши' : 'Dvadashi ends',
+            _dayTime(event.paranaDvadashiEnd!),
+          ),
+        );
+      }
+      if (event.paranaHariVasaraEnd != null) {
+        widgets.add(
+          _row(
+            colors,
+            isRu
+                ? 'Окончание Хари-васары (1-я четверть Двадаши)'
+                : 'Hari-vasara ends (first quarter of Dvadashi)',
+            _dayTime(event.paranaHariVasaraEnd!),
+          ),
+        );
+      }
+      if (event.paranaPreferredEnd != null) {
+        widgets.add(
+          _row(
+            colors,
+            isRu ? 'Окончание по 1/3 дня' : 'End by 1/3 of daylight',
+            _dayTime(event.paranaPreferredEnd!),
+          ),
+        );
+      }
+      if (event.paranaOneFifthEnd != null) {
+        widgets.add(
+          _row(
+            colors,
+            isRu ? 'Окончание по 1/5 дня' : 'End by 1/5 of daylight',
+            _dayTime(event.paranaOneFifthEnd!),
+          ),
+        );
+      }
+    }
+    return widgets;
+  }
+
+  Widget _traceDay(
+    BuildContext context,
+    VCalendarColors colors,
+    EkadashiTrace trace,
+    EkadashiTraceDay day, {
+    required bool isCandidate,
+    required bool isFast,
+    required bool isParana,
+  }) {
+    final formatter = const PanchangaFormatter();
+    final tag = isFast
+        ? (isRu ? 'ДЕНЬ ПОСТА' : 'FAST DAY')
+        : isParana
+        ? (isRu ? 'ПАРАНА' : 'PARANA')
+        : isCandidate
+        ? (isRu ? 'отклонённый кандидат' : 'rejected candidate')
+        : null;
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: isFast ? scheme.primary : scheme.outlineVariant,
+          width: isFast ? 2 : 1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: _dayLabel(day.date),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                if (tag != null)
+                  TextSpan(
+                    text: '  · $tag',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: isFast ? scheme.primary : colors.mutedText,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '${isRu ? 'Арунодая' : 'Arunodaya'} ${formatter.time(day.arunodaya, timezone)} — ${_tithiName(day.tithiAtArunodaya)}',
+          ),
+          Text(
+            '${isRu ? 'Восход' : 'Sunrise'} ${formatter.time(day.sunrise, timezone)} — ${_tithiName(day.tithiAtSunrise)}',
+          ),
+          const SizedBox(height: 4),
+          Text(
+            _dayVerdict(trace, day),
+            style: TextStyle(color: colors.mutedText, fontStyle: FontStyle.italic),
+          ),
         ],
       ),
     );
   }
 
-  List<_JyotishLine> _ekadashiLines(
-    MobileEvent event,
-    PanchangaFormatter formatter,
+  /// What a single solar day's arunodaya/sunrise tithi means for Ekadashi.
+  String _dayVerdict(EkadashiTrace trace, EkadashiTraceDay day) {
+    final t = trace.targetNumber;
+    final sun = day.tithiAtSunrise.number;
+    final aru = day.tithiAtArunodaya.number;
+    final start = trace.ekadashiStart;
+    final end = trace.ekadashiEnd;
+    final formatter = const PanchangaFormatter();
+    String at(DateTime value) => formatter.time(value, timezone);
+
+    if (sun == t - 1) {
+      final startsToday =
+          start != null &&
+          start.isAfter(day.sunrise) &&
+          start.difference(day.sunrise) < const Duration(hours: 25);
+      if (startsToday) {
+        return isRu
+            ? 'На восходе ещё Дашами — по восходу это день Дашами. Экадаши началась только в ${at(start)}, после восхода.'
+            : 'Dashami at sunrise, so by sunrise this is a Dashami day. Ekadashi began only at ${at(start)}, after sunrise.';
+      }
+      return isRu ? 'На восходе Дашами.' : 'Dashami at sunrise.';
+    }
+    if (sun == t && aru == t - 1) {
+      return isRu
+          ? 'Экадаши есть на восходе, но на арунодае ещё Дашами — Экадаши «задета» Дашами (Дашами-виддха).'
+          : 'Ekadashi at sunrise, but Dashami still at arunodaya: Ekadashi is touched by Dashami (Dashami-viddha).';
+    }
+    if (sun == t) {
+      return isRu
+          ? 'Экадаши и на арунодае, и на восходе — чистая (шуддха) Экадаши.'
+          : 'Ekadashi at both arunodaya and sunrise: a pure (suddha) Ekadashi.';
+    }
+    if (sun == t + 1) {
+      final endedBeforeSunrise =
+          end != null &&
+          end.isBefore(day.sunrise) &&
+          day.sunrise.difference(end) < const Duration(hours: 25);
+      if (endedBeforeSunrise) {
+        return isRu
+            ? 'На восходе уже Двадаши — Экадаши закончилась в ${at(end)}, до восхода.'
+            : 'Dvadashi at sunrise: Ekadashi ended at ${at(end)}, before sunrise.';
+      }
+      return isRu ? 'На восходе Двадаши.' : 'Dvadashi at sunrise.';
+    }
+    if (sun == t + 2) {
+      final dvEnd = trace.dvadashiEnd;
+      if (dvEnd != null &&
+          dvEnd.isBefore(day.sunrise) &&
+          day.sunrise.difference(dvEnd) < const Duration(hours: 25)) {
+        return isRu
+            ? 'На восходе уже Трайодаши — Двадаши закончилась в ${at(dvEnd)}, до восхода.'
+            : 'Trayodashi at sunrise: Dvadashi ended at ${at(dvEnd)}, before sunrise.';
+      }
+      return isRu ? 'На восходе Трайодаши.' : 'Trayodashi at sunrise.';
+    }
+    return isRu
+        ? 'На восходе ${_tithiName(day.tithiAtSunrise)}.'
+        : '${_tithiName(day.tithiAtSunrise)} at sunrise.';
+  }
+
+  /// Rule explanation with this Ekadashi's actual dates/times filled in,
+  /// for rules whose generic text is hard to follow. Empty = use generic.
+  String _specificReasoning(
+    String rule,
+    EkadashiTrace trace,
+    String? candidateDate,
+    String? fastDate,
   ) {
-    final lines = <_JyotishLine>[];
-    lines.add(_JyotishLine(isRu ? 'Название экадаши' : 'Ekadashi name', event.name));
-
-    final rule = event.classification ?? event.fastDayType ?? '';
-    final ruleLabel = _ekadashiReasonLabel(rule);
-    if (ruleLabel.isNotEmpty) {
-      lines.add(
-        _JyotishLine(isRu ? 'Правило Экадаши' : 'Ekadashi rule', ruleLabel),
-      );
-      final explanation = _ekadashiExplanation(
-        rule: rule,
-        candidateDate: event.candidateDate,
-        fastDate: event.eventType == 'ekadashi'
-            ? event.id.replaceFirst('ekadashi_', '')
-            : null,
-      );
-      if (explanation.isNotEmpty) {
-        lines.add(
-          _JyotishLine(
-            isRu ? 'Причина переноса' : 'Shift reason',
-            explanation,
-          ),
-        );
+    if (trace.ekadashiStart == null ||
+        trace.ekadashiEnd == null ||
+        candidateDate == null ||
+        fastDate == null) {
+      return '';
+    }
+    EkadashiTraceDay? find(String date) {
+      for (final day in trace.days) {
+        if (day.date == date) return day;
       }
+      return null;
     }
 
-    if (event.eventType == 'ekadashi') {
-      final fastDate = event.id.replaceFirst('ekadashi_', '');
-      lines.add(_JyotishLine(isRu ? 'День поста' : 'Fast date', fastDate));
+    final formatter = const PanchangaFormatter();
+    String at(DateTime value) => formatter.time(value, timezone);
+    final start = _dayTime(trace.ekadashiStart!);
+    final end = _dayTime(trace.ekadashiEnd!);
 
-      if (event.paranaType != null) {
-        lines.add(
-          _JyotishLine(
-            isRu ? 'Формула парана' : 'Parana formula',
-            _localizeClassification(event.paranaType!),
-          ),
-        );
-      }
-      if (event.paranaDvadashiEnd != null) {
-        lines.add(
-          _JyotishLine(
-            isRu ? 'Начало Двадаши' : 'Dvadashi starts',
-            formatter.time(event.paranaDvadashiEnd!, timezone),
-          ),
-        );
-      }
-      if (event.paranaHariVasaraEnd != null) {
-        lines.add(
-          _JyotishLine(
-            isRu ? 'Окончание Хари-васары' : 'Hari-vasara ends',
-            formatter.time(event.paranaHariVasaraEnd!, timezone),
-          ),
-        );
-      }
-      if (event.paranaDvadashiEnd != null) {
-        lines.add(
-          _JyotishLine(
-            isRu ? 'Окончание Двадаши' : 'Dvadashi ends',
-            formatter.time(event.paranaDvadashiEnd!, timezone),
-          ),
-        );
-      }
-      if (event.paranaPreferredEnd != null) {
-        lines.add(
-          _JyotishLine(
-            isRu ? 'Окончание по 1/3 дня' : 'End by 1/3 day',
-            formatter.time(event.paranaPreferredEnd!, timezone),
-          ),
-        );
-      }
-      if (event.paranaOneFifthEnd != null) {
-        lines.add(
-          _JyotishLine(
-            isRu ? 'Окончание по 1/5 дня' : 'End by 1/5 day',
-            formatter.time(event.paranaOneFifthEnd!, timezone),
-          ),
-        );
-      }
+    if (rule == 'no_sunrise') {
+      final before = find(candidateDate);
+      final after = find(fastDate);
+      if (before == null || after == null) return '';
+      final d1 = _dayLabel(before.date);
+      final d2 = _dayLabel(after.date);
+      return isRu
+          ? 'Экадаши длилась с $start до $end и не застала ни одного восхода: '
+                'на восходе $d1 (${at(before.sunrise)}) ещё была Дашами, '
+                'на восходе $d2 (${at(after.sunrise)}) — уже Двадаши. '
+                'Ни один солнечный день не начинается с Экадаши, поэтому $d1 '
+                'днём Экадаши не считается (по восходу это день Дашами). '
+                'По правилу «Экадаши без восхода» пост переносится на следующий '
+                'солнечный день — $d2, хотя на его восходе уже Двадаши.'
+          : 'Ekadashi lasted from $start to $end and did not touch any sunrise: '
+                'at sunrise on $d1 (${at(before.sunrise)}) it was still Dashami, '
+                'at sunrise on $d2 (${at(after.sunrise)}) it was already Dvadashi. '
+                'No solar day begins with Ekadashi, so $d1 is not an Ekadashi day '
+                '(by its sunrise it is a Dashami day). '
+                'By the "Ekadashi without sunrise" rule the fast moves to the next '
+                'solar day, $d2, even though Dvadashi is already present at its sunrise.';
     }
 
-    return lines;
+    if (rule == 'trisprsa_after_dashami_sunrise') {
+      final fastDay = find(fastDate);
+      final dvStart = trace.dvadashiStart;
+      final dvEnd = trace.dvadashiEnd;
+      if (fastDay == null || dvStart == null || dvEnd == null) return '';
+      final d1 = _dayLabel(fastDay.date);
+      return isRu
+          ? 'Экадаши длилась с $start до $end. Двадаши '
+                '(${_dayTime(dvStart)} → ${_dayTime(dvEnd)}) не застала ни одного восхода, поэтому Экадаши, Двадаши и '
+                'Трайодаши сходятся в один солнечный день — это Триспрша. '
+                'На восходе $d1 (${at(fastDay.sunrise)}) ещё Дашами, а Экадаши '
+                'началась позже, в тот же день. По конвенции SCS Math в таком '
+                'случае пост соблюдается в этот более ранний день — $d1.'
+          : 'Ekadashi lasted from $start to $end. Dvadashi '
+                    '(${_dayTime(dvStart)} → ${_dayTime(dvEnd)}) '
+                'did not touch any sunrise, so Ekadashi, Dvadashi and Trayodashi '
+                'meet within one solar day: Trisprsa. '
+                'At sunrise on $d1 (${at(fastDay.sunrise)}) it was still Dashami, '
+                'and Ekadashi began later that day. By the SCS Math convention the '
+                'fast is then observed on that earlier day, $d1.';
+    }
+    return '';
+  }
+
+  String _tithiName(TithiInfo tithi) =>
+      const JyotishInfoService().tithiInfo(tithi, isRu: isRu).name;
+
+  String _tithiNameByNumber(int number) => _tithiName(
+    TithiInfo(number: number, name: '', paksha: '', shortName: '', angle: 0),
+  );
+
+  static const _weekdaysRu = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
+  static const _weekdaysEn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  String _formatDay(int year, int month, int day, {bool withYear = false}) {
+    final weekday = DateTime.utc(year, month, day).weekday;
+    final names = isRu ? _weekdaysRu : _weekdaysEn;
+    final dd = day.toString().padLeft(2, '0');
+    final mm = month.toString().padLeft(2, '0');
+    return '${names[weekday - 1]} $dd.$mm${withYear ? '.$year' : ''}';
+  }
+
+  String _dayLabel(String isoDate, {bool withYear = false}) => _formatDay(
+    int.parse(isoDate.substring(0, 4)),
+    int.parse(isoDate.substring(5, 7)),
+    int.parse(isoDate.substring(8, 10)),
+    withYear: withYear,
+  );
+
+  String _localIsoDate(DateTime utc) {
+    final local = tz.TZDateTime.from(utc, tz.getLocation(timezone));
+    return '${local.year}-${local.month.toString().padLeft(2, '0')}-'
+        '${local.day.toString().padLeft(2, '0')}';
+  }
+
+  String _dayTime(DateTime utc) {
+    final local = tz.TZDateTime.from(utc, tz.getLocation(timezone));
+    return '${_formatDay(local.year, local.month, local.day)} '
+        '${const PanchangaFormatter().time(utc, timezone)}';
+  }
+
+  String _duration(Duration value) {
+    final hours = value.inMinutes ~/ 60;
+    final minutes = value.inMinutes % 60;
+    return isRu ? '$hours ч $minutes мин' : '${hours}h ${minutes}m';
   }
 
   String _ekadashiReasonLabel(String classification) {
